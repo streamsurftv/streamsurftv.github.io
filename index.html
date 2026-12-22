@@ -16,7 +16,7 @@
   <meta property="og:title" content="StreamSurf TV — Lightweight Android TV Streaming Browser" />
   <meta
     property="og:description"
-    content="Built for 1 GB–2 GB Android TV & Fire OS devices. ~1.8 MB R8 APK, ~95 MB RAM PSS, zero Google Play Services, hardware AV1 codec guard, and D-pad-first UI."
+    content="Built for 1 GB–2 GB Android TV & Fire OS devices. 1.87 MiB R8 APK, ~79.9 MiB idle Home PSS, zero Google Play Services, LAN Phone Remote, and self-evolving OTT ad shield."
   />
   <meta property="og:type" content="website" />
   <style>
@@ -915,14 +915,15 @@
           </svg>
         </span>
         <span>StreamSurf TV</span>
-        <span class="brand-tag">v0.2.5</span>
+        <span class="brand-tag">v0.4.0</span>
       </a>
       <div class="nav-links">
         <a href="#features">Features</a>
         <a href="#controls">Controls</a>
         <a href="#install">Install</a>
+        <a href="#changelog">Changelog</a>
         <a href="https://github.com/saikumargudelly/streamsurf_tv">GitHub</a>
-        <a class="nav-cta" href="https://github.com/saikumargudelly/streamsurf_tv/releases/latest/download/veyra-tv-latest.apk">Download APK</a>
+        <a class="nav-cta" href="https://github.com/saikumargudelly/streamsurf_tv/releases/download/v0.4.0/StreamSurf-TV-v0.4.0.apk">Download APK</a>
       </div>
     </div>
   </nav>
@@ -933,10 +934,10 @@
         <div class="hero-eyebrow">Android TV · Google TV · Fire OS · Zero GMS</div>
         <h1>The fast streaming browser for 1 GB TV sticks.</h1>
         <p class="hero-lead">
-          A ~1.8 MB native shell with hardware AV1 codec guarding, zero-allocation ad blocking, persistent OTT logins, and a 10-foot D-pad interface.
+          A 1.87 MiB native shell with LAN QR Phone Remote, Prime Video &amp; YouTube ad shields, self-evolving OTT scriptlets, and a 10-foot D-pad interface.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/saikumargudelly/streamsurf_tv/releases/latest/download/veyra-tv-latest.apk">Download Latest APK</a>
+          <a class="btn btn-primary" href="https://github.com/saikumargudelly/streamsurf_tv/releases/download/v0.4.0/StreamSurf-TV-v0.4.0.apk">Download v0.4.0 APK</a>
           <a class="btn btn-outline" href="https://github.com/saikumargudelly/streamsurf_tv">View Source on GitHub</a>
         </div>
 
@@ -952,16 +953,16 @@
 
         <div class="spec-strip">
           <div class="spec-item">
-            <div class="spec-val">~1.8 MB <span>R8 Full</span></div>
-            <div class="spec-lbl">Universal signed release APK</div>
+            <div class="spec-val">1.87 MiB <span>R8 Full</span></div>
+            <div class="spec-lbl">1,961,290 bytes · Signed APK</div>
           </div>
           <div class="spec-item">
-            <div class="spec-val">94.8 MB <span>-35.8%</span></div>
-            <div class="spec-lbl">Host app Total PSS (1080p)</div>
+            <div class="spec-val">79.9 MiB <span>Idle Home</span></div>
+            <div class="spec-lbl">81,819 KB PSS (Acer R4G TV 14)</div>
           </div>
           <div class="spec-item">
-            <div class="spec-val">15.6 MB <span>-73.7%</span></div>
-            <div class="spec-lbl">Graphics memory (GL + EGL)</div>
+            <div class="spec-val">950 ms <span>Cold Start</span></div>
+            <div class="spec-lbl">5-run median · Shield 4,069 B</div>
           </div>
           <div class="spec-item">
             <div class="spec-val">Zero GMS <span>API 25+</span></div>
@@ -980,6 +981,18 @@
         </div>
 
         <div class="feat-grid">
+          <div class="feat-card">
+            <h3>LAN Phone Remote (QR Connect)</h3>
+            <p>Home &amp; browser QR icons pair a <code>100dvh</code> dark-glass PWA remote with live <code>/api/state</code> status, <code>Pad | D-Pad</code> toggle, right-edge scroll rail, media strip (<code>-10s</code>, <code>Play/Pause</code>, <code>+10s</code>, <code>Mute</code>, <code>Fullscreen</code>), <code>120 ms</code> smart omnibox mirroring, persistent token + <code>New QR</code> rotation, and <code>FLAG_KEEP_SCREEN_ON</code>.</p>
+          </div>
+          <div class="feat-card">
+            <h3>Prime Video Ad Shield</h3>
+            <p>Host-scoped <code>/cdp/getVideoAds</code> → <code>playlist: []</code> rewrite preserving <code>description</code> and <code>uxResolution</code>, leaving Widevine <code>.mpd</code> untouched with <code>RuleIndex</code> protection against upstream hard-blocks.</p>
+          </div>
+          <div class="feat-card">
+            <h3>Self-Evolving OTT Scriptlet Pipeline</h3>
+            <p>7-day <code>ETag</code>/<code>304</code> extraction of declarative <code>json-prune*</code> rules from AdGuard <code>general_extensions.txt</code> and uBlock Origin <code>quick-fixes.txt</code> (zero remote JS execution), atomically merged into <code>ott_scriptlets.json</code> and lazy-loaded via <code>OttScriptletEngine</code> alongside YouTube &amp; Hotstar shields.</p>
+          </div>
           <div class="feat-card">
             <h3>75s Idle WebView Teardown</h3>
             <p>Single-WebView architecture drops renderer priority to <code>RENDERER_PRIORITY_WAIVED</code> on Home and tears down after 75s while keeping OTT logins intact.</p>
@@ -1075,33 +1088,56 @@
               <li>Install <strong>Downloader</strong> on your Android TV, Google TV, or Fire TV Stick.</li>
               <li>Enable <strong>Install unknown apps</strong> for Downloader.</li>
               <li>
-                Enter the latest-release URL and select <strong>Install</strong>:
+                Enter the v0.4.0 release URL and select <strong>Install</strong>:
                 <div class="copy-cmd">
-                  <span id="dlUrlCmd">https://github.com/saikumargudelly/streamsurf_tv/releases/latest/download/veyra-tv-latest.apk</span>
+                  <span id="dlUrlCmd">https://github.com/saikumargudelly/streamsurf_tv/releases/download/v0.4.0/StreamSurf-TV-v0.4.0.apk</span>
                   <button type="button" class="copy-btn" data-target="dlUrlCmd">Copy</button>
                 </div>
               </li>
             </ol>
-            <a class="btn btn-primary" href="https://github.com/saikumargudelly/streamsurf_tv/releases/latest/download/veyra-tv-latest.apk">Download veyra-tv-latest.apk</a>
+            <a class="btn btn-primary" href="https://github.com/saikumargudelly/streamsurf_tv/releases/download/v0.4.0/StreamSurf-TV-v0.4.0.apk">Download StreamSurf-TV-v0.4.0.apk</a>
           </div>
 
           <div class="dl-card">
             <div>
               <h3>ADB Sideload (From Mac / PC)</h3>
-              <div class="dl-sub">Android 7.1+ (API 25+) · Universal APK (~1.8 MB)</div>
+              <div class="dl-sub">Android 7.1+ (API 25+) · 1.87 MiB (1,961,290 B) · SHA-256: <code>e71471e8…d155e</code></div>
             </div>
             <ol class="dl-steps">
               <li>Enable <strong>USB / Network Debugging</strong> in Developer Options on your TV.</li>
               <li>
                 Connect over Wi-Fi and install the release APK:
                 <div class="copy-cmd">
-                  <span id="adbCmd">adb connect &lt;TV_IP&gt;:5555 &amp;&amp; adb install -r veyra-tv-v0.2.5-release.apk</span>
+                  <span id="adbCmd">adb connect &lt;TV_IP&gt;:5555 &amp;&amp; adb install -r StreamSurf-TV-v0.4.0.apk</span>
                   <button type="button" class="copy-btn" data-target="adbCmd">Copy</button>
                 </div>
               </li>
-              <li>Optional: trigger AOT compilation via <code>adb shell cmd package compile -m speed-profile -f dev.veyra.tv.browser</code>.</li>
+              <li>SHA-256: <code>e71471e85fd89d7d34cf99a9910a0ee4aa02cfaf759bfe91bf710b61d3ad155e</code></li>
             </ol>
-            <a class="btn btn-outline" href="https://github.com/saikumargudelly/streamsurf_tv/releases/tag/v0.2.5">View v0.2.5 Release Notes</a>
+            <a class="btn btn-outline" href="https://github.com/saikumargudelly/streamsurf_tv/releases/tag/v0.4.0">View v0.4.0 Release Notes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="changelog">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-label">Releases</div>
+          <h2>Changelog</h2>
+          <p class="sec-note">Verified builds and Acer R4G Android TV 14 benchmarks.</p>
+        </div>
+
+        <div class="feat-grid">
+          <div class="feat-card">
+            <h3>v0.4.0 — LAN Phone Remote &amp; Self-Evolving OTT Shield</h3>
+            <p><strong>APK:</strong> <code>StreamSurf-TV-v0.4.0.apk</code> (<code>1,961,290</code> B / <code>1.87 MiB</code>) · <strong>SHA-256:</strong> <code>e71471e85fd89d7d34cf99a9910a0ee4aa02cfaf759bfe91bf710b61d3ad155e</code></p>
+            <p>Added QR-paired LAN Phone Remote (<code>100dvh</code> dark-glass PWA, <code>Pad | D-Pad</code> toggle, media strip, <code>120 ms</code> omnibox mirroring), Prime Video <code>/cdp/getVideoAds</code> → <code>playlist: []</code> shield, 7-day <code>ETag</code>/<code>304</code> <code>ott_scriptlets.json</code> + lazy <code>OttScriptletEngine</code>, and <code>⋮</code> browser menu auto-close. Acer R4G TV 14: <code>950 ms</code> 5-run cold-start median, <code>81,819 KB</code> (<code>~79.9 MiB</code>) idle Home PSS, <code>SHIELD_DOCUMENT_START_SCRIPT</code> <code>4,069</code> B.</p>
+          </div>
+          <div class="feat-card">
+            <h3>v0.3.2 — Shield v5 &amp; YouTube TV Hardening</h3>
+            <p><strong>APK:</strong> <code>StreamSurf-TV-v0.3.2.apk</code> (<code>1,924,353</code> B / <code>1.84 MiB</code>) · <strong>SHA-256:</strong> <code>1ec4bd248245e0b82f6e08d2c59c64bf6ac1a2c2445b31210bb7fb9fa81f02aa</code></p>
+            <p>Added VAST/VMAP XML surrogates, shared HLS/DASH SSAI stripping, YouTube <code>/player</code> + <code>/next</code> + <code>/ad_break</code> pruning, native TV error overlay, and binary <code>rule_index.bin</code> snapshot. Acer R4G TV 14: <code>870 ms</code> cold-start median, <code>75.0 MiB</code> Home PSS, <code>SHIELD_DOCUMENT_START_SCRIPT</code> <code>4,069</code> B.</p>
           </div>
         </div>
       </div>
