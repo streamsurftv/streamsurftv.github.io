@@ -993,7 +993,7 @@
 
 
     /* ===== Interactive remote + TV prototype ===== */
-    .rm-stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; }
+    .rm-stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center; }
     .rm-hint { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
     .rm-hint span { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-family: var(--mono); }
     .rm-hint kbd { font-size: .72rem; }
@@ -1049,36 +1049,92 @@
     .tvm-cursor.on { opacity: 1; }
     .tvm-cursor svg { width: 100%; height: 100%; }
 
-    .remote-wrap { perspective: 900px; display: grid; place-items: center; }
-    .remote { width: 230px; padding: 26px 22px 30px; border-radius: 38px; background: linear-gradient(160deg, #20232f 0%, #11131a 55%, #0b0c11 100%); border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 40px 70px -24px rgba(0,0,0,.95), 0 0 80px -30px rgba(143,148,255,.45); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; animation: float 6s ease-in-out infinite; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .ph-wrap { perspective: 1000px; display: grid; place-items: center; }
+    .phone { position: relative; width: 300px; height: 620px; padding: 12px; border-radius: 44px; background: linear-gradient(160deg, #2a2d38, #0e0f14 60%); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 50px 80px -28px rgba(0,0,0,.95), 0 0 90px -30px rgba(143,148,255,.5); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; animation: float 6s ease-in-out infinite; }
     @keyframes float { 50% { translate: 0 -8px; } }
-    .rb { position: relative; display: grid; place-items: center; border-radius: 50%; color: #c9cddc; background: linear-gradient(180deg, #2a2e3c, #191b25); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 4px 0 #0a0b10, 0 6px 14px rgba(0,0,0,.5); transition: transform .08s ease, box-shadow .08s ease, color .15s ease; overflow: hidden; cursor: pointer; }
-    .rb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-    .rb:hover { color: #fff; }
-    .rb.down, .rb:active { transform: translateY(3px); box-shadow: 0 1px 0 #0a0b10, 0 2px 6px rgba(0,0,0,.5); color: var(--focus-ring); }
-    .rb::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(180,183,255,.55), transparent 65%); opacity: 0; transform: scale(.2); }
-    .rb.down::after { animation: ripple .45s ease-out; }
-    @keyframes ripple { 0% { opacity: 1; transform: scale(.2); } 100% { opacity: 0; transform: scale(1.4); } }
-    .r-top { width: 100%; display: flex; justify-content: space-between; align-items: center; }
-    .r-top .rb { width: 38px; height: 38px; }
-    .r-top .pwr { color: #ef8a88; }
-    .r-led { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: blink 2.4s ease-in-out infinite; }
+    .phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 74px; height: 20px; margin-left: -37px; border-radius: 12px; background: #000; z-index: 30; }
+    .ph { position: relative; width: 100%; height: 100%; border-radius: 33px; overflow: hidden; background: #0B0B0B; color: #FAFAFA; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; gap: 8px; padding: 36px 10px 10px; --pb: #262626; --pbs: #4D4D4D; --ps: #0D0D0D; --ps2: #161616; --ps3: #222; --pm: #858585; }
+    .ph svg.ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; flex-shrink: 0; pointer-events: none; }
+    .ph button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .ph-head { display: flex; align-items: center; gap: 8px; height: 40px; flex-shrink: 0; position: relative; }
+    .ph-mark { width: 26px; height: 26px; border-radius: 3px; background: var(--ps); border: 1px solid var(--pb); display: grid; place-items: center; }
+    .ph-title { flex: 1; min-width: 0; line-height: 1.15; }
+    .ph-title b { display: block; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; }
+    .ph-title span { display: block; font-size: 10px; color: var(--pm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ph-pill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #fff; color: #0B0B0B; border: 1px solid #fff; transition: all .2s ease; }
+    .ph-pill i { width: 5px; height: 5px; border-radius: 3px; background: currentColor; }
+    .ph-pill.sync { background: var(--ps); color: #D4D4D4; border: 2px solid #D4D4D4; }
+    .ph-pill.sync i { animation: blink 1s ease-in-out infinite; }
     @keyframes blink { 50% { opacity: .25; } }
-    .dpad { position: relative; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #272a37, #14161e); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 2px 8px rgba(0,0,0,.7), 0 6px 18px rgba(0,0,0,.5); }
-    .dpad .rb { position: absolute; width: 56px; height: 56px; border-radius: 16px; background: transparent; border: 0; box-shadow: none; }
-    .dpad .rb.down { transform: scale(.88); background: rgba(143,148,255,.18); }
-    .dpad .u { top: 4px; left: 57px; } .dpad .d { bottom: 4px; left: 57px; } .dpad .l { left: 4px; top: 57px; } .dpad .r { right: 4px; top: 57px; }
-    .dpad .ok { left: 54px; top: 54px; width: 62px; height: 62px; border-radius: 50%; font-weight: 800; font-size: .8rem; color: #fff; background: linear-gradient(180deg, #343849, #1c1e29); border: 1px solid rgba(255,255,255,.15); box-shadow: 0 3px 0 #0a0b10, 0 4px 10px rgba(0,0,0,.6); }
-    .dpad .ok.down { transform: translateY(2px); box-shadow: 0 1px 0 #0a0b10; background: linear-gradient(180deg, #3b4060, #20233a); }
-    .r-nav { display: flex; gap: 14px; }
-    .r-nav .rb { width: 48px; height: 48px; }
-    .r-vol { width: 100%; display: flex; justify-content: space-between; align-items: center; }
-    .r-vol .pill { width: 56px; height: 104px; border-radius: 28px; background: linear-gradient(180deg, #2a2e3c, #191b25); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 4px 0 #0a0b10, 0 6px 14px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; }
-    .r-vol .pill .rb { flex: 1; width: 100%; border-radius: 0; background: transparent; border: 0; box-shadow: none; }
-    .r-vol .pill .rb.down { background: rgba(143,148,255,.16); transform: none; }
-    .r-vol .pill hr { border: 0; height: 1px; background: rgba(255,255,255,.08); }
-    .r-vol .mute { width: 48px; height: 48px; }
-    .r-brand { font-family: var(--mono); font-size: .62rem; letter-spacing: .3em; color: #565c72; text-transform: uppercase; }
+    .ph-ib { width: 30px; height: 30px; border-radius: 3px; border: 1px solid var(--pb); background: var(--ps); display: grid; place-items: center; color: #D0D0D0; transition: all .12s ease; }
+    .ph-ib:active, .ph-ib.on { background: #fff; color: #0B0B0B; }
+    .ph-pop { position: absolute; top: 44px; right: 0; width: 228px; padding: 10px; border-radius: 3px; background: var(--ps); border: 1px solid var(--pbs); display: none; flex-direction: column; gap: 9px; z-index: 20; font-size: 11px; }
+    .ph-pop.open { display: flex; animation: popin .18s ease-out; }
+    @keyframes popin { from { opacity: 0; transform: translateY(-6px); } }
+    .ph-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ph-lbl { color: var(--pm); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .ph-pop input[type=range] { width: 100%; accent-color: #fff; height: 4px; }
+    .ph-btns { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 5px; }
+    .ph-btn { height: 30px; border-radius: 3px; border: 1px solid var(--pb); background: var(--ps2); font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all .1s ease; }
+    .ph-btn.on, .ph-btn:active { background: #fff; color: #0B0B0B; border-color: #fff; }
+    .ph-sw { width: 34px; height: 20px; border-radius: 3px; background: var(--ps2); border: 1px solid var(--pbs); position: relative; }
+    .ph-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 3px; background: var(--pm); transition: transform .14s ease, background .14s ease; }
+    .ph-sw.on { border-color: #fff; background: var(--ps3); }
+    .ph-sw.on::after { transform: translateX(14px); background: #fff; }
+    .ph-omni { display: flex; align-items: center; gap: 5px; height: 42px; padding: 4px; border-radius: 3px; background: var(--ps); border: 1px solid var(--pb); flex-shrink: 0; transition: border-color .12s ease; }
+    .ph-omni:focus-within { border: 2px solid #fff; padding: 3px; }
+    .ph-badge { height: 26px; padding: 0 9px; border-radius: 3px; border: 1px solid var(--pbs); background: #0B0B0B; color: #C8C8C8; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; transition: all .12s ease; }
+    .ph-badge.tv { background: var(--ps3); border-color: #fff; color: #fff; }
+    .ph-omni input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: #FAFAFA; font-size: 12.5px; padding: 0 2px; }
+    .ph-omni input::placeholder { color: var(--pm); }
+    .ph-go { width: 30px; height: 30px; border-radius: 3px; background: #fff; color: #0B0B0B; display: grid; place-items: center; }
+    .ph-hero { position: relative; flex: 1; min-height: 0; border-radius: 3px; background: #0B0B0B; border: 1px solid var(--pb); overflow: hidden; }
+    .ph-seg { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: inline-flex; padding: 2px; border-radius: 3px; background: #0B0B0B; border: 1px solid var(--pb); z-index: 6; }
+    .ph-seg button { height: 24px; padding: 0 12px; border-radius: 3px; color: var(--pm); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; transition: all .12s ease; }
+    .ph-seg button.active { background: #fff; color: #0B0B0B; }
+    .ph-pad { position: absolute; inset: 0; display: flex; }
+    .ph-pad.hidden, .ph-dpad.hidden { display: none; }
+    .ph-area { position: relative; flex: 1; display: grid; place-items: center; touch-action: none; cursor: crosshair; overflow: hidden; }
+    .ph-glow { position: absolute; width: 34px; height: 34px; border-radius: 3px; border: 1px solid var(--pbs); background: rgba(255,255,255,.07); transform: translate(-50%, -50%); opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+    .ph-area.act .ph-glow { opacity: 1; }
+    .ph-hint { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--pm); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; pointer-events: none; text-align: center; }
+    .ph-hint svg { width: 24px; height: 24px; opacity: .6; animation: nudge 2.4s ease-in-out infinite; }
+    @keyframes nudge { 50% { transform: translate(5px, 5px); } }
+    .ph-scroll { width: 32px; border-left: 1px solid var(--pb); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 44px 0 12px; color: var(--pm); touch-action: none; }
+    .ph-scroll.act { background: var(--ps3); color: #fff; }
+    .ph-ticks { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 8px 0; }
+    .ph-ticks span { display: block; width: 10px; height: 1.5px; background: currentColor; opacity: .5; }
+    .ph-dpad { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 18px; }
+    .ph-ring { position: relative; width: 190px; height: 190px; border-radius: 3px; background: #0B0B0B; border: 1px solid var(--pbs); }
+    .ph-d { position: absolute; border-radius: 3px; border: 1px solid var(--pb); background: var(--ps2); display: grid; place-items: center; transition: all .1s ease; }
+    .ph-d:active, .ph-d.down { background: #fff; color: #0B0B0B; border-color: #fff; transform: scale(.95); }
+    .ph-d.u { top: 8px; left: 65px; width: 60px; height: 50px; } .ph-d.dn { bottom: 8px; left: 65px; width: 60px; height: 50px; }
+    .ph-d.l { left: 8px; top: 65px; width: 50px; height: 60px; } .ph-d.r { right: 8px; top: 65px; width: 50px; height: 60px; }
+    .ph-ok { position: absolute; top: 61px; left: 61px; width: 68px; height: 68px; border-radius: 3px; border: 2px solid #fff; background: var(--ps3); font-size: 13px; font-weight: 700; letter-spacing: .08em; transition: all .1s ease; }
+    .ph-ok:active, .ph-ok.down { background: #fff; color: #0B0B0B; transform: scale(.95); }
+    .ph-media { height: 50px; flex-shrink: 0; border-radius: 3px; background: var(--ps); border: 1px solid var(--pb); padding: 0 6px; display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; gap: 3px; align-items: center; }
+    .ph-mb { height: 38px; border-radius: 3px; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 700; transition: all .1s ease; }
+    .ph-mb:active, .ph-mb.down { background: #fff; color: #0B0B0B; }
+    .ph-mb.on { background: var(--ps3); border-color: #fff; color: #fff; }
+    .ph-play { width: 44px; height: 38px; border-radius: 3px; background: #fff; color: #0B0B0B; display: grid; place-items: center; }
+    .ph-play:active, .ph-play.down { transform: scale(.94); }
+    .ph-dock { height: 46px; flex-shrink: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-radius: 3px; background: var(--ps); border: 1px solid var(--pb); }
+    .ph-dock button { display: grid; place-items: center; color: #BDBDBD; transition: all .1s ease; }
+    .ph-dock button + button { border-left: 1px solid var(--pb); }
+    .ph-dock button:active, .ph-dock button.down { background: #fff; color: #0B0B0B; }
+    .ph-sheet { position: absolute; inset: 0; z-index: 25; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+    .ph-sheet.open { opacity: 1; pointer-events: auto; }
+    .ph-sheet > div { width: 100%; max-height: 72%; padding: 12px; border-top: 1px solid var(--pbs); background: var(--ps); transform: translateY(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; gap: 10px; }
+    .ph-sheet.open > div { transform: none; }
+    .ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .ph-tile { height: 48px; border-radius: 3px; border: 1px solid var(--pb); background: var(--ps2); display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 11.5px; font-weight: 600; transition: all .1s ease; }
+    .ph-tile:active { background: #fff; color: #0B0B0B; }
+    .ph-tile i { width: 18px; height: 18px; border-radius: 3px; background: var(--c); }
+    .ph-toast { position: absolute; top: 40px; left: 50%; transform: translate(-50%, -14px); z-index: 40; padding: 6px 12px; border-radius: 3px; background: var(--ps2); border: 1px solid var(--pbs); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: all .14s ease; }
+    .ph-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .qr-chip { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+    .qr-chip svg { width: 18px; height: 18px; stroke: var(--focus-ring); fill: none; stroke-width: 1.8; }
+    .tvm-player.paused .tvm-prog i, .tvm-player.paused .tvm-play { animation-play-state: paused; }
     @media (max-width: 860px) { .rm-stage { grid-template-columns: 1fr; } }
 
     footer {
@@ -1292,9 +1348,10 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div class="sec-label">Try it</div>
-          <h2>Grab the remote. It works.</h2>
-          <p class="sec-note">A live mock of the 10-foot UI. Use the buttons, or your keyboard: arrows, Enter, Esc. Hold OK for pointer mode.</p>
+          <h2>Your phone is the remote.</h2>
+          <p class="sec-note">Scan the QR code on your TV and the phone remote opens right in your browser. No app to install. This one is live: drag the pad, flip to the D-Pad, launch a service.</p>
         </div>
+        <div class="qr-chip reveal"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20v1"/></svg>TV shows a QR code, you scan it, and you're connected over your home Wi-Fi</div>
         <div class="rm-stage reveal" id="rmStage" tabindex="0" aria-label="Interactive TV remote demo">
           <div>
             <div class="tvm" id="tvm">
@@ -1335,21 +1392,65 @@
               <div class="tvm-hud" id="tvmHud">Ready</div>
               <div class="tvm-cursor" id="tvmCursor"><svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1-3.5-7.4L4 18z" fill="#8f94ff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
             </div>
-            <div class="rm-hint"><span><kbd>Arrows</kbd> move</span><span><kbd>Enter</kbd> OK</span><span><kbd>Esc</kbd> back</span><span><kbd>M</kbd> menu</span><span>Hold OK: pointer</span></div>
+            <div class="rm-hint"><span><kbd>Arrows</kbd> move</span><span><kbd>Enter</kbd> OK</span><span><kbd>Esc</kbd> back</span><span><kbd>M</kbd> menu</span></div>
           </div>
-          <div class="remote-wrap">
-            <div class="remote" id="rmRemote">
-              <div class="r-top"><button type="button" class="rb pwr" data-key="power" aria-label="Power"><svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button><span class="r-led"></span><button type="button" class="rb " data-key="mic" aria-label="Voice search"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
-              <div class="dpad">
-                <button type="button" class="rb u" data-key="up" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="rb d" data-key="down" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="rb l" data-key="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="rb r" data-key="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-                <button type="button" class="rb ok" data-key="ok" aria-label="OK">OK</button>
+          <div class="ph-wrap">
+            <div class="phone" id="phone">
+              <div class="ph" id="ph">
+                <div class="ph-toast" id="phToast"></div>
+                <header class="ph-head">
+                  <div class="ph-mark"><svg viewBox="0 0 512 512" width="16" height="16"><path fill="#fff" d="M 145.8,164.8 Q 145.8,124.6 182.1,141.9 L 295.9,195.7 C 249.0,217.7 213.7,258.1 145.8,258.1 Z"/><path fill="#737373" d="M 145.8,300.5 C 239.0,300.5 270.8,224.2 355.6,224.2 L 385.0,238.6 Q 421.4,256.0 385.0,273.4 L 182.1,370.1 Q 145.8,387.4 145.8,347.2 Z"/></svg></div>
+                  <div class="ph-title"><b>StreamSurf</b><span id="phTv">Connecting to TV…</span></div>
+                  <div class="ph-pill sync" id="phPill"><i></i><span id="phPillT">Syncing</span></div>
+                  <button type="button" class="ph-ib" id="phQuickBtn" aria-label="Quick launcher and tabs"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+                  <button type="button" class="ph-ib" id="phSetBtn" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
+                  <div class="ph-pop" id="phPop">
+                    <div><div class="ph-row" style="margin-bottom:5px"><span class="ph-lbl">Sensitivity</span><b id="phSensV">1.5×</b></div><input type="range" id="phSens" min="0.7" max="2.2" step="0.1" value="1.5"></div>
+                    <div class="ph-row"><span>Keep Screen Awake</span><button type="button" class="ph-sw" id="phWake" aria-label="Keep screen awake"></button></div>
+                    <div class="ph-btns"><button type="button" class="ph-btn" data-ph="voldown"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M16 12h4"/></svg>Vol</button><button type="button" class="ph-btn" data-ph="volup"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15 12h6M18 9v6"/></svg>Vol</button><button type="button" class="ph-btn" data-ph="tabs">Tabs</button></div>
+                    <div><div class="ph-lbl" style="margin-bottom:5px">TV Input Mode</div><div class="ph-btns" style="--n:2"><button type="button" class="ph-btn on" data-ph="mode_dpad">D-Pad</button><button type="button" class="ph-btn" data-ph="mode_pointer">Pointer</button></div></div>
+                    <div class="ph-row"><span class="ph-lbl">Site Zoom</span><span style="display:flex;align-items:center;gap:6px"><button type="button" class="ph-btn" style="width:28px" data-ph="zoom_out">-</button><b id="phZoom">100%</b><button type="button" class="ph-btn" style="width:28px" data-ph="zoom_in">+</button></span></div>
+                    <button type="button" class="ph-btn" data-ph="copy" style="width:100%">Copy TV URL</button>
+                  </div>
+                </header>
+                <form class="ph-omni" id="phForm">
+                  <button type="button" class="ph-badge" id="phBadge">URL</button>
+                  <input id="phInput" type="text" placeholder="URL or search…" autocomplete="off" spellcheck="false">
+                  <button type="submit" class="ph-go" aria-label="Send to TV"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M9 10l-5 5 5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></button>
+                </form>
+                <main class="ph-hero">
+                  <div class="ph-seg"><button type="button" id="phTabPad" class="active">Pad</button><button type="button" id="phTabDpad">D-Pad</button></div>
+                  <div class="ph-pad" id="phPad">
+                    <div class="ph-area" id="phArea"><div class="ph-glow" id="phGlow"></div><div class="ph-hint"><svg class="ico" viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.5L10.5 20 5 3z"/></svg><span>Drag · Tap · 2-finger scroll</span></div></div>
+                    <div class="ph-scroll" id="phScroll"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M18 15l-6-6-6 6"/></svg><div class="ph-ticks"><span></span><span></span><span></span><span></span><span></span></div><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg></div>
+                  </div>
+                  <div class="ph-dpad hidden" id="phDpad"><div class="ph-ring">
+                    <button type="button" class="ph-d u" data-ph="up" aria-label="Up"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M18 15l-6-6-6 6"/></svg></button>
+                    <button type="button" class="ph-d dn" data-ph="down" aria-label="Down"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <button type="button" class="ph-d l" data-ph="left" aria-label="Left"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <button type="button" class="ph-d r" data-ph="right" aria-label="Right"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M9 18l6-6-6-6"/></svg></button>
+                    <button type="button" class="ph-ok" data-ph="ok" aria-label="OK">OK</button>
+                  </div></div>
+                </main>
+                <section class="ph-media">
+                  <button type="button" class="ph-mb" data-ph="seek_back" aria-label="Seek back 10 seconds"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>10</span></button>
+                  <button type="button" class="ph-mb" data-ph="seek_fwd" aria-label="Seek forward 10 seconds"><span>10</span><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+                  <button type="button" class="ph-play" data-ph="play_pause" id="phPlay" aria-label="Play or pause"><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><polygon points="6,4 20,12 6,20"/></svg></button>
+                  <button type="button" class="ph-mb" data-ph="mute" id="phMute" aria-label="Mute"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></button>
+                  <button type="button" class="ph-mb" data-ph="fullscreen" id="phFs" aria-label="Fullscreen"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+                </section>
+                <nav class="ph-dock" aria-label="TV navigation">
+                  <button type="button" data-ph="back" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M15 18l-6-6 6-6"/></svg></button>
+                  <button type="button" data-ph="forward" aria-label="Forward"><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M9 18l6-6-6-6"/></svg></button>
+                  <button type="button" data-ph="home" aria-label="Home"><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></button>
+                  <button type="button" data-ph="reload" aria-label="Reload"><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button>
+                  <button type="button" data-ph="menu" aria-label="Toolbar"><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18"/></svg></button>
+                </nav>
+                <div class="ph-sheet" id="phSheet"><div>
+                  <div class="ph-row"><div class="ph-seg" style="position:static;transform:none"><button type="button" id="phQL" class="active">Launcher</button><button type="button" id="phQT">Tabs</button></div><button type="button" class="ph-ib" id="phQClose" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+                  <div class="ph-grid" id="phQBody"></div>
+                </div></div>
               </div>
-              <div class="r-nav"><button type="button" class="rb " data-key="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="rb " data-key="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button><button type="button" class="rb " data-key="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-              <div class="r-vol">
-                <div class="pill"><button type="button" class="rb " data-key="volup" aria-label="Volume up"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><hr><button type="button" class="rb " data-key="voldown" aria-label="Volume down"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
-                <button type="button" class="rb mute" data-key="mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg></button>
-              </div>
-              <div class="r-brand">StreamSurf</div>
             </div>
           </div>
         </div>
@@ -1624,30 +1725,38 @@
     (function () {
       var stage = document.getElementById("rmStage"), tvm = document.getElementById("tvm");
       if (!stage) return;
-      var remote = document.getElementById("rmRemote"), hud = document.getElementById("tvmHud");
-      var player = document.getElementById("tvmPlayer"), drawer = document.getElementById("tvmDrawer");
-      var cursor = document.getElementById("tvmCursor");
+      var phone = document.getElementById("phone");
+      var hud = document.getElementById("tvmHud"), player = document.getElementById("tvmPlayer");
+      var drawer = document.getElementById("tvmDrawer"), cursor = document.getElementById("tvmCursor");
       var all = Array.prototype.slice.call(tvm.querySelectorAll("[data-r]"));
       var rows = [[], [], []];
       all.forEach(function (el) { rows[+el.dataset.r][+el.dataset.c] = el; });
-      var pos = { r: 1, c: 0 }, on = true, muted = false, vol = 40, shield = true, pointer = false, zoom = 100, drIdx = 0;
-      var blocked = 0, blockTimer = null, hudTimer = null, cx = 0, cy = 0, step = 10, lastKeyT = 0;
+      var pos = { r: 1, c: 0 }, on = true, muted = false, vol = 40, shield = true, pointer = false, zoom = 100, drIdx = 0, sens = 1.5, paused = false;
+      var blocked = 0, blockTimer = null, hudTimer = null, cx = 0, cy = 0;
+      var $ = function (id) { return document.getElementById(id); };
 
+      var toastT = null;
+      function ptoast(t) { var e = $("phToast"); e.textContent = t; e.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { e.classList.remove("show"); }, 1300); }
       function toast(t) { hud.textContent = t; hud.classList.add("show"); clearTimeout(hudTimer); hudTimer = setTimeout(function () { hud.classList.remove("show"); }, 1500); }
+      function tvTitle(t) { $("phTv").textContent = t; }
       function clearFocus() { tvm.querySelectorAll(".focus").forEach(function (e) { e.classList.remove("focus"); }); }
-      function setFocus() { clearFocus(); if (pointer || drawer.classList.contains("open")) return; var el = rows[pos.r][pos.c]; if (el) el.classList.add("focus"); }
-      function setDrawerFocus() { clearFocus(); var els = drawer.querySelectorAll(".tvm-dr"); els.forEach(function (e, i) { e.classList.toggle("focus", i === drIdx); }); }
+      function setFocus() { clearFocus(); if (pointer || isOpen(drawer)) return; var el = rows[pos.r][pos.c]; if (el) el.classList.add("focus"); }
+      function setDrawerFocus() { clearFocus(); drawer.querySelectorAll(".tvm-dr").forEach(function (e, i) { e.classList.toggle("focus", i === drIdx); }); }
       function isOpen(el) { return el.classList.contains("open"); }
 
       function openPlayer(name) {
-        document.getElementById("plTitle").textContent = name;
-        blocked = 0; document.getElementById("plInfo").textContent = shield ? "Shield blocked 0 ad requests" : "Ad blocking is off";
+        $("plTitle").textContent = name; blocked = 0; paused = false; player.classList.remove("paused");
+        $("plInfo").textContent = shield ? "Shield blocked 0 ad requests" : "Ad blocking is off";
         player.classList.remove("open"); void player.offsetWidth; player.classList.add("open");
         clearInterval(blockTimer);
-        if (shield) blockTimer = setInterval(function () { blocked += 1 + Math.floor(Math.random() * 4); document.getElementById("plInfo").textContent = "Shield blocked " + blocked + " ad requests"; }, 700);
+        if (shield) blockTimer = setInterval(function () { blocked += 1 + Math.floor(Math.random() * 4); $("plInfo").textContent = "Shield blocked " + blocked + " ad requests"; }, 700);
+        tvTitle(name); setPlayIcon();
       }
-      function closePlayer() { player.classList.remove("open"); clearInterval(blockTimer); }
-
+      function closePlayer() { player.classList.remove("open"); clearInterval(blockTimer); tvTitle("StreamSurf TV · Home"); setPlayIcon(); }
+      function setPlayIcon() {
+        var playing = isOpen(player) && !paused;
+        $("phPlay").innerHTML = '<svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px">' + (playing ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' : '<polygon points="6,4 20,12 6,20"/>') + '</svg>';
+      }
       function activate(el) {
         if (!el) return;
         if (el.dataset.r === "0") {
@@ -1658,105 +1767,187 @@
 
       function setPointer(v) {
         pointer = v; cursor.classList.toggle("on", v);
-        document.getElementById("drPointer").textContent = v ? "ON" : "OFF";
+        $("drPointer").textContent = v ? "ON" : "OFF";
+        phone.querySelectorAll('[data-ph^="mode_"]').forEach(function (b) { b.classList.toggle("on", (b.dataset.ph === "mode_pointer") === v); });
         if (v) { var r = tvm.getBoundingClientRect(); cx = r.width * .5; cy = r.height * .5; place(); }
-        setFocus(); toast("Pointer mode " + (v ? "on" : "off"));
+        setFocus();
       }
-      function place() { cursor.style.left = cx + "px"; cursor.style.top = cy + "px"; hoverUnderCursor(); }
+      function place() { cursor.style.left = cx + "px"; cursor.style.top = cy + "px"; clearFocus(); var t = underCursor(); if (t) t.classList.add("focus"); }
       function underCursor() {
         var r = tvm.getBoundingClientRect(); cursor.style.visibility = "hidden";
         var el = document.elementFromPoint(r.left + cx, r.top + cy); cursor.style.visibility = "";
         return el && el.closest ? el.closest("[data-r], [data-dr]") : null;
       }
-      function hoverUnderCursor() { clearFocus(); var t = underCursor(); if (t) t.classList.add("focus"); }
+      function moveCursor(dx, dy) {
+        if (!pointer) setPointer(true);
+        var r = tvm.getBoundingClientRect();
+        cx = Math.max(0, Math.min(r.width - 4, cx + dx)); cy = Math.max(0, Math.min(r.height - 4, cy + dy)); place();
+      }
+      function clickCursor() { var t = underCursor(); if (t && t.dataset.r !== undefined) activate(t); }
 
       function move(dx, dy) {
-        if (pointer) {
-          var now = Date.now(); step = now - lastKeyT < 160 ? Math.min(step + 4, 46) : 10; lastKeyT = now;
-          var r = tvm.getBoundingClientRect();
-          cx = Math.max(0, Math.min(r.width - 4, cx + dx * step)); cy = Math.max(0, Math.min(r.height - 4, cy + dy * step)); place(); return;
-        }
         if (isOpen(drawer)) {
           if (dy) { drIdx = (drIdx + dy + 3) % 3; setDrawerFocus(); }
-          else if (drIdx === 2) { zoom = Math.max(80, Math.min(140, zoom + dx * 10)); document.getElementById("drZoom").textContent = zoom + "%"; tvm.querySelector(".tvm-screen").style.zoom = zoom / 100; }
+          else if (drIdx === 2) setZoom(zoom + dx * 10);
           return;
         }
         if (isOpen(player)) return;
+        if (pointer) setPointer(false);
         pos.r = Math.max(0, Math.min(2, pos.r + dy));
         pos.c = Math.max(0, Math.min(rows[pos.r].length - 1, pos.c + dx));
         setFocus();
       }
+      function setZoom(z) {
+        zoom = Math.max(80, Math.min(140, z));
+        $("drZoom").textContent = zoom + "%"; $("phZoom").textContent = zoom + "%";
+        tvm.querySelector(".tvm-screen").style.zoom = zoom / 100;
+      }
+      function toggleShield() { shield = !shield; $("drShield").textContent = shield ? "ON" : "OFF"; tvm.querySelector(".tvm-chip").textContent = shield ? "Ad blocking on" : "Ad blocking off"; }
 
-      var okTimer = null, okLong = false;
-      function okDown() { okLong = false; clearTimeout(okTimer); okTimer = setTimeout(function () { okLong = true; if (!isOpen(player)) setPointer(!pointer); }, 600); }
-      function okUp() {
-        clearTimeout(okTimer); if (okLong || !on) return;
+      function ok() {
+        if (!on) return;
         if (isOpen(drawer)) {
-          if (drIdx === 0) { shield = !shield; document.getElementById("drShield").textContent = shield ? "ON" : "OFF"; tvm.querySelector(".tvm-chip").textContent = shield ? "Ad blocking on" : "Ad blocking off"; }
-          else if (drIdx === 1) setPointer(!pointer);
-          else { zoom = zoom >= 140 ? 80 : zoom + 10; document.getElementById("drZoom").textContent = zoom + "%"; tvm.querySelector(".tvm-screen").style.zoom = zoom / 100; }
+          if (drIdx === 0) toggleShield(); else if (drIdx === 1) setPointer(!pointer); else setZoom(zoom >= 140 ? 80 : zoom + 10);
           return;
         }
-        if (isOpen(player)) { toast("Paused"); return; }
-        if (pointer) { var t = underCursor(); if (t && t.dataset.r !== undefined) activate(t); return; }
+        if (isOpen(player)) { togglePause(); return; }
+        if (pointer) { clickCursor(); return; }
         activate(rows[pos.r][pos.c]);
       }
+      function togglePause() { paused = !paused; player.classList.toggle("paused", paused); toast(paused ? "Paused" : "Playing"); setPlayIcon(); }
 
       function press(key) {
-        if (key === "power") { on = !on; tvm.classList.toggle("off", !on); if (on) { tvm.classList.remove("boot"); void tvm.offsetWidth; tvm.classList.add("boot"); } closePlayer(); drawer.classList.remove("open"); return; }
-        if (!on) { toast("TV is off. Press power"); return; }
+        if (!on) { ptoast("TV is off"); return; }
         if (key === "up") move(0, -1); else if (key === "down") move(0, 1);
         else if (key === "left") move(-1, 0); else if (key === "right") move(1, 0);
+        else if (key === "ok") ok();
         else if (key === "back") {
           if (isOpen(player)) closePlayer(); else if (isOpen(drawer)) { drawer.classList.remove("open"); setFocus(); }
           else if (pointer) setPointer(false); else { pos = { r: 0, c: 0 }; setFocus(); }
         } else if (key === "home") { closePlayer(); drawer.classList.remove("open"); if (pointer) setPointer(false); pos = { r: 1, c: 0 }; setFocus(); toast("Home"); }
         else if (key === "menu") { var o = drawer.classList.toggle("open"); if (o) { drIdx = 0; setDrawerFocus(); } else setFocus(); }
-        else if (key === "volup") { vol = Math.min(100, vol + 5); muted = false; toast("Volume " + vol); }
-        else if (key === "voldown") { vol = Math.max(0, vol - 5); toast("Volume " + vol); }
-        else if (key === "mute") { muted = !muted; toast(muted ? "Muted" : "Volume " + vol); }
-        else if (key === "mic") toast("Listening... try saying a title");
       }
 
-      remote.querySelectorAll(".rb").forEach(function (b) {
-        var k = b.dataset.key;
-        function down() { b.classList.remove("down"); void b.offsetWidth; b.classList.add("down"); if (k === "ok") okDown(); }
-        function up() { setTimeout(function () { b.classList.remove("down"); }, 140); if (k === "ok") okUp(); else press(k); }
-        b.addEventListener("pointerdown", down);
-        b.addEventListener("pointerup", up);
-        b.addEventListener("pointerleave", function () { if (k === "ok") clearTimeout(okTimer); });
-        b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
+      /* ---- Phone remote wiring ---- */
+      var pill = $("phPill");
+      setTimeout(function () { pill.classList.remove("sync"); $("phPillT").textContent = "Connected"; tvTitle("StreamSurf TV · Home"); }, 1300);
+
+      var actions = {
+        up: function () { press("up"); }, down: function () { press("down"); }, left: function () { press("left"); }, right: function () { press("right"); }, ok: function () { press("ok"); },
+        back: function () { press("back"); }, home: function () { press("home"); }, menu: function () { press("menu"); },
+        forward: function () { ptoast("Forward"); }, reload: function () { if (isOpen(player)) openPlayer($("plTitle").textContent); ptoast("Reload"); },
+        play_pause: function () { if (isOpen(player)) togglePause(); else ptoast("Nothing playing"); },
+        seek_back: function () { ptoast("-10 s"); toast("Back 10 s"); }, seek_fwd: function () { ptoast("+10 s"); toast("Forward 10 s"); },
+        mute: function () { muted = !muted; $("phMute").classList.toggle("on", muted); toast(muted ? "Muted" : "Volume " + vol); },
+        fullscreen: function () { var f = $("phFs").classList.toggle("on"); tvm.style.boxShadow = f ? "0 0 0 3px rgba(143,148,255,.7)" : ""; toast(f ? "Fullscreen" : "Exit fullscreen"); },
+        volup: function () { vol = Math.min(100, vol + 5); muted = false; $("phMute").classList.remove("on"); toast("Volume " + vol); },
+        voldown: function () { vol = Math.max(0, vol - 5); toast("Volume " + vol); },
+        tabs: function () { openSheet(true); },
+        mode_dpad: function () { setPointer(false); showDpad(true); }, mode_pointer: function () { setPointer(true); showDpad(false); },
+        zoom_in: function () { setZoom(zoom + 10); }, zoom_out: function () { setZoom(zoom - 10); },
+        copy: function () { ptoast("TV URL copied"); }
+      };
+      phone.querySelectorAll("[data-ph]").forEach(function (b) {
+        b.addEventListener("click", function () { var f = actions[b.dataset.ph]; if (f) f(); });
       });
 
+      function showDpad(d) {
+        $("phTabPad").classList.toggle("active", !d); $("phTabDpad").classList.toggle("active", d);
+        $("phPad").classList.toggle("hidden", d); $("phDpad").classList.toggle("hidden", !d);
+        if (d) setPointer(false); else setPointer(true);
+        phone.querySelectorAll('[data-ph^="mode_"]').forEach(function (b) { b.classList.toggle("on", (b.dataset.ph === "mode_dpad") === d); });
+      }
+      $("phTabPad").addEventListener("click", function () { showDpad(false); });
+      $("phTabDpad").addEventListener("click", function () { showDpad(true); });
+
+      /* Touch pad: drag moves TV cursor, tap clicks */
+      var area = $("phArea"), glow = $("phGlow"), drag = null;
+      area.addEventListener("pointerdown", function (e) {
+        area.setPointerCapture(e.pointerId); area.classList.add("act");
+        drag = { x: e.clientX, y: e.clientY, t: Date.now(), moved: 0 };
+        var r = area.getBoundingClientRect(); glow.style.left = e.clientX - r.left + "px"; glow.style.top = e.clientY - r.top + "px";
+      });
+      area.addEventListener("pointermove", function (e) {
+        if (!drag || !on) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
+        var r = area.getBoundingClientRect(); glow.style.left = e.clientX - r.left + "px"; glow.style.top = e.clientY - r.top + "px";
+        if (isOpen(player) || isOpen(drawer)) return;
+        moveCursor(dx * sens * 2.1, dy * sens * 2.1);
+      });
+      function endDrag() { if (!drag) return; var tap = drag.moved < 6 && Date.now() - drag.t < 300; drag = null; area.classList.remove("act"); if (tap && on) { if (!pointer && !isOpen(player) && !isOpen(drawer)) setPointer(true); ok(); } }
+      area.addEventListener("pointerup", endDrag); area.addEventListener("pointercancel", function () { drag = null; area.classList.remove("act"); });
+      var sc = $("phScroll"), sy = null;
+      sc.addEventListener("pointerdown", function (e) { sc.setPointerCapture(e.pointerId); sc.classList.add("act"); sy = e.clientY; });
+      sc.addEventListener("pointermove", function (e) { if (sy === null) return; if (Math.abs(e.clientY - sy) > 24) { toast(e.clientY < sy ? "Scroll up" : "Scroll down"); sy = e.clientY; } });
+      sc.addEventListener("pointerup", function () { sy = null; sc.classList.remove("act"); });
+
+      /* Omnibox */
+      var badge = $("phBadge"), input = $("phInput");
+      badge.addEventListener("click", function () { var tv = badge.classList.toggle("tv"); badge.textContent = tv ? "TV" : "URL"; input.placeholder = tv ? "Type to TV…" : "URL or search…"; });
+      $("phForm").addEventListener("submit", function (e) {
+        e.preventDefault(); var q = input.value.trim(); if (!q || !on) return;
+        if (badge.classList.contains("tv")) { toast("Typed on TV: " + q); ptoast("Sent to TV"); }
+        else { openPlayer(q.indexOf(".") > -1 && q.indexOf(" ") < 0 ? q.replace(/^https?:\/\//, "") : "Search: " + q); ptoast("Opening on TV"); }
+        input.value = "";
+      });
+
+      /* Settings popover + sheet */
+      var pop = $("phPop");
+      $("phSetBtn").addEventListener("click", function (e) { e.stopPropagation(); pop.classList.toggle("open"); });
+      phone.addEventListener("click", function (e) { if (!pop.contains(e.target) && e.target !== $("phSetBtn") && !$("phSetBtn").contains(e.target)) pop.classList.remove("open"); });
+      $("phSens").addEventListener("input", function (e) { sens = +e.target.value; $("phSensV").textContent = sens.toFixed(1) + "×"; });
+      $("phWake").addEventListener("click", function (e) { var w = e.currentTarget.classList.toggle("on"); ptoast(w ? "Screen stays awake" : "Wake lock off"); });
+
+      var qbody = $("phQBody"), tabsMode = false;
+      var launcher = [["YouTube", "#e62117"], ["Prime Video", "#00a8e1"], ["Hotstar", "#6c4bff"], ["Netflix", "#c40812"]];
+      function renderQ() {
+        qbody.innerHTML = "";
+        var items = tabsMode ? [["Evening Match Replay", "#1f4f7a"], ["Sci-Fi Pilot S1E1", "#3b2a7a"]] : launcher;
+        items.forEach(function (it) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "ph-tile";
+          b.innerHTML = '<i style="--c:' + it[1] + '"></i>' + it[0];
+          b.addEventListener("click", function () { if (!on) { ptoast("TV is off"); return; } openPlayer(it[0]); openSheet(false); ptoast("Opening on TV"); });
+          qbody.appendChild(b);
+        });
+        $("phQL").classList.toggle("active", !tabsMode); $("phQT").classList.toggle("active", tabsMode);
+      }
+      function openSheet(v) { pop.classList.remove("open"); $("phSheet").classList.toggle("open", v); if (v) renderQ(); }
+      $("phQuickBtn").addEventListener("click", function () { tabsMode = false; openSheet(true); });
+      $("phQClose").addEventListener("click", function () { openSheet(false); });
+      $("phQL").addEventListener("click", function () { tabsMode = false; renderQ(); });
+      $("phQT").addEventListener("click", function () { tabsMode = true; renderQ(); });
+
+      /* TV click + keyboard + tilt */
       tvm.addEventListener("click", function (e) {
         if (!on || pointer) return;
         var t = e.target.closest("[data-r]"); if (!t) return;
         pos = { r: +t.dataset.r, c: +t.dataset.c }; setFocus(); activate(t);
       });
-
-      var keyMap = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", Escape: "back", Backspace: "back", m: "menu", h: "home" };
-      var active = false, okHeld = false;
+      var keyMap = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", Enter: "ok", Escape: "back", Backspace: "back", m: "menu", h: "home" };
+      var active = false;
+      var dpadBtn = { up: "up", down: "down", left: "left", right: "right", ok: "ok", back: "back", home: "home", menu: "menu" };
+      function flash(key) { var b = phone.querySelector('[data-ph="' + dpadBtn[key] + '"]'); if (b) { b.classList.add("down"); setTimeout(function () { b.classList.remove("down"); }, 140); } }
       stage.addEventListener("mouseenter", function () { active = true; });
-      stage.addEventListener("mouseleave", function () { active = false; remote.style.setProperty("--rx", "0deg"); remote.style.setProperty("--ry", "0deg"); });
-      stage.addEventListener("focusin", function () { active = true; });
+      stage.addEventListener("mouseleave", function () { active = false; phone.style.setProperty("--rx", "0deg"); phone.style.setProperty("--ry", "0deg"); });
       stage.addEventListener("mousemove", function (e) {
-        var r = remote.getBoundingClientRect();
-        remote.style.setProperty("--ry", Math.max(-14, Math.min(14, (e.clientX - (r.left + r.width / 2)) / 22)) + "deg");
-        remote.style.setProperty("--rx", Math.max(-10, Math.min(10, -(e.clientY - (r.top + r.height / 2)) / 40)) + "deg");
+        var r = phone.getBoundingClientRect();
+        phone.style.setProperty("--ry", Math.max(-12, Math.min(12, (e.clientX - (r.left + r.width / 2)) / 26)) + "deg");
+        phone.style.setProperty("--rx", Math.max(-8, Math.min(8, -(e.clientY - (r.top + r.height / 2)) / 50)) + "deg");
       });
-      function flash(key) { var b = remote.querySelector('[data-key="' + key + '"]'); if (b) { b.classList.remove("down"); void b.offsetWidth; b.classList.add("down"); setTimeout(function () { b.classList.remove("down"); }, 140); } }
       document.addEventListener("keydown", function (e) {
         if (!active || e.target.closest("input, textarea")) return;
-        if (e.key === "Enter") { e.preventDefault(); if (!okHeld) { okHeld = true; flash("ok"); okDown(); } return; }
         var k = keyMap[e.key]; if (!k) return;
         e.preventDefault(); flash(k); press(k);
       });
-      document.addEventListener("keyup", function (e) { if (e.key === "Enter" && okHeld) { okHeld = false; okUp(); } });
 
-      tvm.classList.add("boot"); setFocus();
-      var seen = new IntersectionObserver(function (en) { if (en[0].isIntersecting && on) { tvm.classList.remove("boot"); void tvm.offsetWidth; tvm.classList.add("boot"); seen.disconnect(); } }, { threshold: 0.4 });
+      /* Drawer click targets (TV screen) */
+      tvm.querySelectorAll(".tvm-dr").forEach(function (d) { d.addEventListener("click", function () { drIdx = +d.dataset.dr; setDrawerFocus(); ok(); }); });
+
+      tvm.classList.add("boot"); setFocus(); setPlayIcon();
+      var seen = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { tvm.classList.remove("boot"); void tvm.offsetWidth; tvm.classList.add("boot"); seen.disconnect(); } }, { threshold: 0.4 });
       seen.observe(tvm);
     })();
+
   </script>
 </body>
 </html>
