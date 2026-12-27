@@ -798,6 +798,25 @@
       color: var(--muted);
       line-height: 1.6;
     }
+    .feat-card .feat-meta {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+    .feat-card ul {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .feat-card h3 a:hover {
+      color: var(--focus-ring);
+    }
     .feat-card code {
       font-size: 0.8em;
       color: var(--focus-ring);
@@ -942,19 +961,23 @@
         </div>
 
         <div class="showcase-wrap" style="margin-bottom: 24px;">
+          <!-- AUTO:DEMO_GIF:START -->
           <div class="showcase-bar">
-            <span>StreamSurf TV v1.0 — Real Android TV Capture (1280×720)</span>
+            <span>StreamSurf TV v1.0 — Real Android TV Capture</span>
           </div>
           <div class="tv-frame" style="padding: 0; overflow: hidden;">
             <img src="assets/streamsurf-tv-v1-demo.gif" alt="StreamSurf TV v1.0 Demo" style="width: 100%; height: auto; display: block;" />
           </div>
+          <!-- AUTO:DEMO_GIF:END -->
         </div>
 
 
         <div class="spec-strip">
           <div class="spec-item">
+          <!-- AUTO:SPEC_APK:START -->
             <div class="spec-val">2.44 MiB <span>R8 Full</span></div>
             <div class="spec-lbl">2,563,493 bytes · Media3 included</div>
+          <!-- AUTO:SPEC_APK:END -->
           </div>
           <div class="spec-item">
             <div class="spec-val">79.8 MiB <span>Home PSS</span></div>
@@ -981,42 +1004,34 @@
         </div>
 
         <div class="feat-grid">
+          <!-- AUTO:FEATURES:START -->
           <div class="feat-card">
-            <h3>Ad-Free YouTube &amp; SponsorBlock</h3>
-            <p>Eliminates pre-roll ad decoders, startup profile flashes, and duplicate resume loaders via <code>XMLHttpRequest</code> getter + guarded <code>JSON.parse</code> payload pruning, <code>MutationObserver</code> auto-bypass, <code>16x→4x</code> fast-forward fallback, and always-on SponsorBlock.</p>
+            <h3>Cinema-Grade 10-Foot UI (Graphite Iris)</h3>
+            <ul>
+              <li><strong>Hero &amp; Continue Watching Shelf:</strong> A <code>288dp</code> last-watched Hero card sits alongside a <code>16:9</code> Continue Watching shelf backed by lightweight persisted thumbnails (<code>320×180</code>).</li>
+              <li><strong>Strict 5% Overscan Safe-Zone:</strong> <code>48dp</code> horizontal and <code>27dp</code> vertical margins keep all focusable UI clear of TV bezel clipping.</li>
+              <li><strong>Unified Right-Side TV Drawer:</strong> Replaces legacy modal dialogs with a focus-trapped side-drawer featuring inline <code>DPAD_LEFT</code>/<code>DPAD_RIGHT</code> Zoom &amp; Volume steppers, in-drawer destructive confirmations, and a blocking SSL warning sheet.</li>
+              <li><strong>Top-Anchored Search &amp; URL Modal:</strong> <code>680dp</code> card pinned to the <code>27dp</code> top safe-zone with one-click TLD/quick chips (<code>.com</code>, <code>.tv</code>, <code>.in</code>, <code>youtube.com</code>), recent sites, and voice search when supported by your TV.</li>
+              <li><strong>Unified HUD Pill &amp; Lazy Sub-Screens:</strong> Non-blocking status pills for playback, zoom, and cache actions, plus fast, on-demand History and Tabs screens.</li>
+            </ul>
           </div>
           <div class="feat-card">
-            <h3>Lean Native Media3 Player</h3>
-            <p>Opt-in <code>SurfaceView</code> <code>PlayerActivity</code> (Media3 <code>1.11.2</code>) with cinema OSD, 10 aspect presets, dynamic 4K <code>LoadControl</code>, codec-family ABR pinning (TrickPlay &amp; inverted-rung filtering), resume sync, <code>PARK_RELEASE</code> teardown, and fail-fast 429 handling.</p>
+            <h3>Smart Hybrid Navigation</h3>
+            <ul>
+              <li><strong>Context-Aware Virtual Pointer:</strong> Automatically enables the D-pad-driven virtual cursor on desktop web pages (with progressive <code>5.5dp–50dp</code> acceleration, <code>±7°</code> tilt, 5s inactivity / 3s fullscreen auto-vanish, and per-host manual override).</li>
+              <li><strong>Native D-Pad First:</strong> Automatically yields to native D-pad navigation on Home and 10-foot TV apps (such as <code>youtube.com/tv</code>) while keeping native HTML5 fullscreen player controls accessible.</li>
+            </ul>
           </div>
           <div class="feat-card">
-            <h3>Hardened LAN Phone Remote</h3>
-            <p>QR-paired <code>100dvh</code> dark-glass PWA as an in-window overlay with wildcard bind, <code>WifiLock</code>, NSD discovery, 16-char session token, per-IP 429 backoff, live header active-remote dot, SPA <code>Enter</code> search routing, <code>/api/quick</code>, and <code>/api/tabs</code>.</p>
+            <h3>Streaming Stability &amp; Privacy</h3>
+            <ul>
+              <li><strong>Shield v5 &amp; YouTube TV Ad-Free Stability:</strong> VAST/VMAP XML surrogates, shared HLS <code>.m3u8</code> + MPEG-DASH <code>.mpd</code> SSAI stripping, <code>SHIELD_DOCUMENT_START_SCRIPT</code> at <code>4,069</code> UTF-8 bytes (zero <code>MutationObserver</code>), YouTube <code>/player</code> + <code>/next</code> + <code>/ad_break</code> survey/ad pruning + <code>200 OK</code> <code>/sodar/</code>/<code>/pagead/</code> neutralization (zero 10 s <code>videoplayfailed402</code> stalls), and binary <code>RuleIndex</code> snapshot.</li>
+              <li><strong>Native TV Error Recovery:</strong> Native TV error overlay with 2-step backoff auto-retry, origin-URL Retry, and Shield escape hatch.</li>
+              <li><strong>Hardware-Aware Playback Guard:</strong> Automatically steers older TV SoCs away from unsupported AV1 streams to hardware VP9/H.264, enforces single hardware decoder cleanup, auto-resumes HTML5 fullscreen, and tracks Continue Watching progress.</li>
+              <li><strong>Resilient Network Recovery:</strong> Monitors validated internet connectivity with an <code>800ms</code> offline debounce to ignore brief Wi-Fi micro-drops, surfacing a non-blocking reconnection pill and automatically recovering streams when connectivity returns.</li>
+            </ul>
           </div>
-          <div class="feat-card">
-            <h3>Prime Video &amp; OTT Shield</h3>
-            <p>Host-scoped <code>/cdp/getVideoAds</code> → <code>playlist: []</code> rewrite, 7-day <code>ETag</code>/<code>304</code> declarative <code>ott_scriptlets.json</code> via lazy <code>OttScriptletEngine</code>, VAST/VMAP surrogates, and shared HLS/DASH SSAI stripping with Widevine <code>.mpd</code> immunity.</p>
-          </div>
-          <div class="feat-card">
-            <h3>75s Idle WebView Teardown</h3>
-            <p>Single-WebView architecture drops renderer priority to <code>RENDERER_PRIORITY_WAIVED</code> on Home and destroys the background WebView after 75s while keeping OTT logins intact, paired with <code>BackNavigationDecider</code> redirect skipping.</p>
-          </div>
-          <div class="feat-card">
-            <h3>Security &amp; Bridge Isolation</h3>
-            <p>Removed unused <code>VeyraBridge</code> interface, migrated YouTube bridge calls to origin-scoped <code>addWebMessageListener</code>, added <code>ContinueWatchingValidator</code>, SSRF-safe thumbnail fetching, and host-only release logging.</p>
-          </div>
-          <div class="feat-card">
-            <h3>Compact Hero &amp; Continue Watching</h3>
-            <p><code>112dp</code> compact hero strip with <code>SurfaceView</code> <code>PixelCopy</code> artwork stored in <code>filesDir</code>, <code>14sp</code> Continue Watching titles, unified <code>UrlHandler.sanitizeTitle</code>, and full Streaming shelf visible above the fold.</p>
-          </div>
-          <div class="feat-card">
-            <h3>10-Foot D-Pad &amp; Virtual Pointer</h3>
-            <p>Streamlined 2-mode <code>D-Pad | Pointer</code> with per-site zoom/mode/fullscreen memory, Anti-Hijack popup guard with Undo Closed Tab, widened side drawer with scrollbar, hardware-layered Streaming shelf, and <code>14sp</code> TV typography floor.</p>
-          </div>
-          <div class="feat-card">
-            <h3>Hardware AV1 &amp; Smart Reconnect</h3>
-            <p>Inspects <code>MediaCodecList</code> at document-start to steer away from unsupported AV1 codecs, while <code>NetworkMonitor</code> tracks <code>NET_CAPABILITY_VALIDATED</code> (800ms debounce) to auto-resume stalled streams without stealing focus.</p>
-          </div>
+          <!-- AUTO:FEATURES:END -->
         </div>
       </div>
     </section>
@@ -1134,36 +1149,64 @@
         </div>
 
         <div class="feat-grid">
+          <!-- AUTO:CHANGELOG:START -->
           <div class="feat-card">
-            <h3>v1.0.1 — YouTube Pre-Roll &amp; Resume Polish</h3>
-            <p><strong>APK:</strong> <code>veyra-tv-v1.0.1-release.apk</code> (<code>2,563,493</code> B / <code>2.44 MiB</code>) · <strong>SHA-256:</strong> <code>8f5eeeeb…6eb7763</code></p>
-            <p>Eliminates YouTube pre-roll ad decoders, startup profile picker flashes, and duplicate resume progress bars inside TV apps; adds listener-order-independent <code>XMLHttpRequest</code> getter pruning, guarded <code>JSON.parse</code> payload stripping, continuous <code>MutationObserver</code> retry, and <code>16x→4x</code> fast-forward fallback.</p>
+            <h3><a href="https://github.com/saikumargudelly/streamsurf_tv/releases/tag/v1.0.1">v1.0.1</a></h3>
+            <p class="feat-meta">2026-12-27 · <code>veyra-tv-v1.0.1-release.apk</code> (2,563,493 B / 2.44 MiB) · SHA-256 <code>8f5eeeeb…6eb7763</code></p>
+            <ul>
+              <li>fix(youtube): eliminate pre-roll ad decoders, profile flash, and rough Resume transition (v1.0.1)</li>
+            </ul>
           </div>
           <div class="feat-card">
-            <h3>v1.0.0 — General Availability &amp; Demo Refresh</h3>
-            <p><strong>APK:</strong> <code>veyra-tv-v1.0.0-release.apk</code> (<code>2,561,513</code> B / <code>2.44 MiB</code>) · <strong>SHA-256:</strong> <code>2053098e…77ed712d</code></p>
-            <p>Removed the YouTube SponsorBlock toggle (now always on), refreshed the 1280×720 TV demo capture, and landed full perf, ABR playback, <code>BackNavigationDecider</code>, security (origin-scoped <code>addWebMessageListener</code>, 16-char LAN token, SSRF-safe thumbs), and 10-foot UI polish (<code>14sp</code> floor, compact <code>112dp</code> hero, unified <code>sanitizeTitle</code>). Acer R4G TV 14: <code>1,051 ms</code> cold launch, <code>81,704 KB</code> (<code>79.8 MiB</code>) Home PSS, <code>17 ms</code> <code>p50</code>.</p>
+            <h3><a href="https://github.com/saikumargudelly/streamsurf_tv/releases/tag/v1.0.0">v1.0.0</a></h3>
+            <p class="feat-meta">2026-12-27 · <code>veyra-tv-v1.0.0-release.apk</code> (2,561,513 B / 2.44 MiB) · SHA-256 <code>2053098e…7ed712d</code></p>
+            <ul>
+              <li>fix(settings): remove YouTube SponsorBlock toggle (always on) &amp; refresh v1.0.0 demo GIF</li>
+              <li>fix: performance, ABR playback, Back navigation, security, and 10-foot UI fixes</li>
+              <li>fix: code-review cleanup for WebView lifecycle, ContentBlocker, ManifestFetchGuard, and LanRemoteServer</li>
+            </ul>
           </div>
           <div class="feat-card">
-            <h3>v0.6.0 — Native Media3 Player &amp; Full-Bleed Hero</h3>
-            <p><strong>APK:</strong> <code>veyra-tv-v0.6.0-release.apk</code> (<code>2,705,130</code> B / <code>2.58 MiB</code>) · <strong>SHA-256:</strong> <code>3884816d…7c81bc1</code></p>
-            <p>Added opt-in native <code>SurfaceView</code> Media3 <code>1.11.2</code> <code>PlayerActivity</code> with cinema OSD, 10 aspect presets, dynamic 4K <code>LoadControl</code>, <code>PARK_RELEASE</code> teardown, fail-fast 429 handling, resume sync, bookmark removal, and <code>SurfaceView</code> <code>PixelCopy</code> hero thumbnails in <code>filesDir</code>.</p>
+            <h3><a href="https://github.com/saikumargudelly/streamsurf_tv/releases/tag/v0.6.0">v0.6.0</a></h3>
+            <p class="feat-meta">2026-12-24 · <code>veyra-tv-v0.6.0-release.apk</code> (2,705,130 B / 2.58 MiB) · SHA-256 <code>3884816d…7c81bc1</code></p>
+            <ul>
+              <li>fix: bookmark remove, CW resume sync, full-bleed hero w/ SurfaceView PixelCopy &amp; filesDir storage, OTT fallbacks</li>
+              <li>fix: dynamic 4K LoadControl, stream priority, remote/player cursor &amp; sidebar fixes, engine hardening</li>
+              <li>merge: integrate feat/media3-pro-osd (cinema OSD, aspect presets, PARK_RELEASE, 429 handling)</li>
+              <li>feat(media3): cinema OSD, 10 aspect presets, real PARK_RELEASE teardown, and fail-fast 429</li>
+            </ul>
           </div>
           <div class="feat-card">
-            <h3>v0.5.0 — Hardened Remote &amp; Per-Site Memory</h3>
-            <p><strong>APK:</strong> <code>StreamSurf-TV-v0.5.0.apk</code> (<code>1,974,674</code> B / <code>1.88 MiB</code>) · <strong>SHA-256:</strong> <code>b8b82054…e57799</code></p>
-            <p>Hardened LAN remote with <code>0.0.0.0</code> bind, <code>WifiLock</code>, NSD discovery, and SPA <code>Enter</code> search routing (Hotstar fix). Added per-domain zoom, 2-mode <code>D-Pad | Pointer</code>, auto-fullscreen memory, Anti-Hijack + Undo Closed Tab, and remote <code>/api/quick</code> + <code>/api/tabs</code>. Acer R4G TV 14: <code>946 ms</code> cold-start median, <code>76.9 MiB</code> idle Home PSS.</p>
+            <h3><a href="https://github.com/saikumargudelly/streamsurf_tv/releases/tag/v0.5.0">StreamSurf TV v0.5.0</a></h3>
+            <p class="feat-meta">2026-12-23 · <code>veyra-tv-v0.5.0-release.apk</code> (1,974,674 B / 1.88 MiB) · SHA-256 <code>c084f14a…3c212e9</code></p>
+            <ul>
+              <li>Wildcard <code>0.0.0.0</code> bind with <code>reuseAddress = true</code> and fallback-port warning.</li>
+              <li><code>Connection: close</code>, <code>MAX_WORKERS = 4</code>, and 5s client socket timeout.</li>
+              <li>Foreground-only <code>WIFI_MODE_FULL_LOW_LATENCY</code> <code>WifiLock</code> (<code>WAKE_LOCK</code>), live IPv4 refresh on dialog open, <code>RemoteNsdAdvertiser</code> (<code>_http._tcp</code> NSD), and live TV-side <code>isActuallyRunning()</code> indicator.</li>
+              <li><code>remote.html</code> <code>visibilitychange</code> / <code>online</code> instant retry.</li>
+            </ul>
           </div>
           <div class="feat-card">
-            <h3>v0.4.0 — LAN Phone Remote &amp; OTT Scriptlets</h3>
-            <p><strong>APK:</strong> <code>StreamSurf-TV-v0.4.0.apk</code> (<code>1,961,290</code> B / <code>1.87 MiB</code>) · <strong>SHA-256:</strong> <code>e71471e8…d155e</code></p>
-            <p>Added QR-paired LAN Phone Remote (<code>100dvh</code> dark-glass PWA, <code>Pad | D-Pad</code> toggle, media strip, <code>120 ms</code> omnibox mirroring), Prime Video <code>/cdp/getVideoAds</code> → <code>playlist: []</code> shield, 7-day <code>ETag</code>/<code>304</code> <code>ott_scriptlets.json</code> + lazy <code>OttScriptletEngine</code>. Acer R4G TV 14: <code>950 ms</code> cold-start median, <code>~79.9 MiB</code> idle Home PSS.</p>
+            <h3><a href="https://github.com/saikumargudelly/streamsurf_tv/releases/tag/v0.4.0">StreamSurf TV v0.4.0</a></h3>
+            <p class="feat-meta">2026-12-22 · <code>veyra-tv-v0.4.0-release.apk</code> (1,961,290 B / 1.87 MiB) · SHA-256 <code>0a3d28c5…018eed9</code></p>
+            <ul>
+              <li>Home &amp; browser QR icons (<code>ic_nav_phone_remote.xml</code>) to pair any phone on the local network.</li>
+              <li>Redesigned <code>100dvh</code> dark-glass remote (<code>remote.html</code>) with live <code>/api/state</code> heartbeat, offline backoff, and standalone PWA manifest.</li>
+              <li><code>Pad | D-Pad</code> toggle with dotted trackpad + right-edge scroll rail, plus media transport strip (<code>-10s</code>, <code>Play/Pause</code>, <code>+10s</code>, <code>Mute</code>, <code>Fullscreen</code>).</li>
+              <li>Unified smart omnibox (<code>TV</code> / <code>URL</code> badge, <code>120 ms</code> live mirroring to native <code>EditText</code> first and <code>WebView</code> second; password values omitted from <code>/api/state</code>).</li>
+            </ul>
           </div>
           <div class="feat-card">
-            <h3>v0.3.2 — Shield v5 &amp; YouTube TV Hardening</h3>
-            <p><strong>APK:</strong> <code>StreamSurf-TV-v0.3.2.apk</code> (<code>1,924,353</code> B / <code>1.84 MiB</code>) · <strong>SHA-256:</strong> <code>1ec4bd24…81f02aa</code></p>
-            <p>Added VAST/VMAP XML surrogates, shared HLS/DASH SSAI stripping, YouTube <code>/player</code> + <code>/next</code> + <code>/ad_break</code> pruning, native TV error overlay, and binary <code>rule_index.bin</code> snapshot. Acer R4G TV 14: <code>870 ms</code> cold-start median, <code>75.0 MiB</code> Home PSS, <code>SHIELD_DOCUMENT_START_SCRIPT</code> <code>4,069</code> B.</p>
+            <h3><a href="https://github.com/saikumargudelly/streamsurf_tv/releases/tag/v0.3.2">StreamSurf TV v0.3.2</a></h3>
+            <p class="feat-meta">2026-12-19 · <code>veyra-tv-v0.3.2-release.apk</code> (1,924,353 B / 1.84 MiB) · SHA-256 <code>7a28ae5a…a667e8b</code></p>
+            <ul>
+              <li>VAST/VMAP XML surrogates and shared HLS <code>.m3u8</code> + MPEG-DASH <code>.mpd</code> SSAI stripping.</li>
+              <li><code>SHIELD_DOCUMENT_START_SCRIPT</code> trimmed to <code>4,069</code> UTF-8 bytes (zero <code>MutationObserver</code>).</li>
+              <li>YouTube <code>/player</code> + <code>/next</code> + <code>/ad_break</code> survey/ad pruning + <code>200 OK</code> <code>/sodar/</code>/<code>/pagead/</code> neutralization (zero 10 s <code>videoplayfailed402</code> stalls).</li>
+              <li>Native TV error overlay with 2-step backoff auto-retry, origin-URL Retry, and Shield escape hatch.</li>
+            </ul>
           </div>
+          <!-- AUTO:CHANGELOG:END -->
         </div>
       </div>
     </section>

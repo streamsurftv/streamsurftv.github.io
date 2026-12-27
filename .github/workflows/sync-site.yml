@@ -1,0 +1,74 @@
+name: Sync & Deploy Landing Page
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [streamsurf-release]
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync latest release, changelog, features, and demo GIF
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_REPO: saikumargudelly/streamsurf_tv
+          SOURCE_BRANCH: main
+        run: python3 scripts/sync_site.py
+
+      - name: Commit & push updated site files
+        run: |
+          if [ -n "$(git status --porcelain index.html assets)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A index.html assets
+            git commit -m "chore(site): auto-sync release, changelog, features & demo GIF"
+            git push origin HEAD:main
+          else
+            echo "No site updates detected."
+          fi
+
+      - name: Stage static site artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html favicon.svg .nojekyll _site/
+          cp -r assets _site/
+          [ -d adr ] && cp -r adr _site/ || true
+          cp *.md _site/ 2>/dev/null || true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
