@@ -999,37 +999,65 @@
     .rm-hint kbd { font-size: .72rem; }
 
     .tvm { position: relative; container-type: inline-size; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--bg-tv); border: 1px solid var(--border-strong); box-shadow: 0 40px 90px -30px rgba(0,0,0,.9), 0 0 100px -30px rgba(143,148,255,.35); font-size: 1.5cqw; user-select: none; }
-    .tvm-screen { position: absolute; inset: 0; padding: 4.5% 5%; display: flex; flex-direction: column; gap: 2.2%; transition: opacity .5s ease, filter .5s ease, transform .5s ease; }
+    .tvm-screen { position: absolute; inset: 0; padding: 3.4% 4.8% 3.2%; display: flex; flex-direction: column; gap: 2.1%; background: #000; transition: opacity .5s ease, filter .5s ease, transform .5s ease; }
     .tvm.off .tvm-screen { opacity: 0; filter: brightness(3) blur(2px); transform: scaleY(.02); }
     .tvm::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 0 48%, rgba(180,183,255,.10) 50%, transparent 52% 100%); background-size: 100% 300%; opacity: 0; }
     .tvm.boot::after { animation: sweep .9s ease-out; }
     @keyframes sweep { 0% { opacity: 1; background-position: 0 -100%; } 100% { opacity: 0; background-position: 0 100%; } }
-    .tvm-top { display: flex; align-items: center; justify-content: space-between; }
-    .tvm-brand { display: flex; align-items: center; gap: .6em; font-weight: 700; font-size: 1.15em; }
-    .tvm-brand svg { width: 1.3em; height: 1.3em; }
-    .tvm-pills { display: flex; gap: .4em; }
-    .tv-focusable { transition: transform .12s cubic-bezier(.2,.8,.2,1), box-shadow .12s ease, border-color .12s ease, background .12s ease; border: 1px solid transparent; }
-    .tvm-pill { padding: .45em 1.1em; border-radius: 999px; font-size: .95em; color: var(--muted); }
-    .tvm-pill.active-tab { color: var(--text); background: var(--pill); }
-    .tvm .focus { transform: scale(1.06); border-color: #fff !important; box-shadow: 0 0 0 .14em rgba(255,255,255,.9), 0 .8em 2em -.4em rgba(143,148,255,.7); z-index: 3; position: relative; }
-    .tvm-hero { flex: 0 0 18%; border-radius: .9em; padding: 0 1.4em; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(100deg, #0a0b0f 0%, rgba(10,11,15,.6) 60%), radial-gradient(circle at 80% 40%, rgba(124,131,255,.45), transparent 55%), linear-gradient(135deg, #1b1e28, #2b2646); border: 1px solid var(--border); }
-    .tvm-hero small { display: block; font-size: .7em; letter-spacing: .18em; color: var(--iris); font-weight: 700; margin-bottom: .3em; }
-    .tvm-hero b { font-size: 1.35em; letter-spacing: -.02em; }
-    .tvm-chip { font-size: .8em; padding: .35em .9em; border-radius: 999px; background: rgba(18,20,27,.8); border: 1px solid var(--border-strong); }
-    .tvm-label { font-size: 1em; font-weight: 650; margin-bottom: -.8%; }
-    .tvm-row { display: flex; gap: 1.1%; }
-    .tvm-cw { flex: 1; min-width: 0; border-radius: .7em; background: var(--surface); overflow: hidden; }
-    .tvm-cw i { display: block; height: 4.6em; background: var(--g); position: relative; }
-    .tvm-cw i::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--p); background: var(--iris); }
-    .tvm-cw span { display: block; padding: .6em .8em; font-size: .85em; color: #d4d7e2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tvm-tile { flex: 1; min-width: 0; padding: .9em .3em; border-radius: .8em; background: #141720; display: flex; flex-direction: column; align-items: center; gap: .55em; font-size: .85em; font-weight: 600; }
-    .tvm-tile i { width: 2.6em; height: 2.6em; border-radius: .7em; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #fff; background: var(--c); }
+    .tvm-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.5%; border-bottom: 1px solid rgba(255,255,255,.10); flex-shrink: 0; }
+    .tvm-top-left { display: flex; align-items: center; gap: 1.4em; }
+    .tvm-brand { display: flex; align-items: center; gap: .5em; font-weight: 700; font-size: 1.15em; letter-spacing: -.015em; color: #fff; }
+    .tvm-brand svg { width: 1.15em; height: 1.15em; }
+    .tvm-pills { display: flex; gap: .35em; align-items: center; }
+    .tv-focusable { transition: transform .14s cubic-bezier(.2,.8,.2,1), box-shadow .14s ease, border-color .14s ease, background .14s ease; border: 1px solid transparent; }
+    .tvm-pill { padding: .36em .95em; border-radius: .22em; font-size: .9em; color: #a8abb6; font-weight: 500; }
+    .tvm-pill.active-tab { color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.32); }
+    .tvm-utils { display: flex; align-items: center; gap: .85em; color: #c7cad6; }
+    .tvm-uico { position: relative; display: grid; place-items: center; width: 1.3em; height: 1.3em; }
+    .tvm-uico svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tvm-uico.qr::after { content: ""; position: absolute; right: -.18em; top: -.15em; width: .42em; height: .42em; border-radius: 50%; background: #4caf50; box-shadow: 0 0 .45em #4caf50; }
+    .tvm-uico.shield-off { color: #ef8a88; opacity: .7; }
+    .tvm-clock { font-size: .86em; color: #a8abb6; font-variant-numeric: tabular-nums; margin-left: .2em; }
+    .tvm .focus { transform: scale(1.05); border-color: #fff !important; box-shadow: 0 0 0 .14em rgba(255,255,255,.92), 0 .85em 2em -.45em rgba(143,148,255,.65); z-index: 3; position: relative; }
+    .tvm-hero { position: relative; flex: 0 0 23.5%; border-radius: .45em; overflow: hidden; padding: 0 1.5em; display: flex; align-items: center; justify-content: space-between; background: #0c0d11; border: 1px solid rgba(255,255,255,.09); }
+    .tvm-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .38; transform: scale(1.04); transition: background-image .35s ease, opacity .35s ease; }
+    .tvm-hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.38) 100%); }
+    .tvm-hero-left, .tvm-hero-actions { position: relative; z-index: 1; }
+    .tvm-hero-left { display: flex; flex-direction: column; gap: .3em; max-width: 66%; }
+    .tvm-hero small { display: block; font-size: .68em; letter-spacing: .2em; color: #fff; font-weight: 700; opacity: .88; }
+    .tvm-hero b { font-size: 1.48em; letter-spacing: -.02em; color: #fff; line-height: 1.1; }
+    .tvm-hero-meta { display: flex; align-items: center; gap: .45em; font-size: .82em; color: #c5c8d4; margin-top: .1em; }
+    .tvm-hero-meta img { width: 1.15em; height: 1.15em; border-radius: .2em; object-fit: contain; }
+    .tvm-hero-actions { display: flex; align-items: center; gap: .55em; }
+    .tvm-btn-resume { display: inline-flex; align-items: center; gap: .45em; padding: .52em 1.25em; border-radius: .25em; background: #f4f5f9; color: #0b0b0f; font-size: .84em; font-weight: 700; }
+    .tvm-btn-search { padding: .52em 1.1em; border-radius: .25em; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); color: #f4f5f9; font-size: .84em; font-weight: 600; }
+    .tvm-chip { display: none; }
+    .tvm-shelf-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: -.8%; }
+    .tvm-label { font-size: .95em; font-weight: 650; color: #fff; }
+    .tvm-hint-right { font-family: var(--mono); font-size: .68em; letter-spacing: .08em; color: #8b90a0; }
+    .tvm-row { display: flex; gap: 1.25%; }
+    .tvm-cw { flex: 1; min-width: 0; border-radius: .35em; background: #18181b; overflow: hidden; border: 1px solid rgba(255,255,255,.07); }
+    .tvm-cw-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #101116; }
+    .tvm-cw-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tvm-cw-thumb::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(transparent, rgba(0,0,0,.62)); pointer-events: none; }
+    .tvm-cw-badge { position: absolute; top: 7%; left: 5%; z-index: 2; display: inline-flex; align-items: center; gap: .32em; padding: .22em .48em; border-radius: .2em; background: rgba(10,11,15,.84); border: 1px solid rgba(255,255,255,.12); font-size: .62em; font-weight: 600; color: #f2f3f7; backdrop-filter: blur(4px); }
+    .tvm-cw-badge img { width: 1.05em; height: 1.05em; object-fit: contain; display: block; }
+    .tvm-cw-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 2.5px; background: rgba(255,255,255,.22); }
+    .tvm-cw-bar i { display: block; height: 100%; width: var(--p); background: #fff; }
+    .tvm-cw-title { display: block; padding: .52em .62em .58em; font-size: .78em; font-weight: 500; color: #e8eaf0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tvm-tile { flex: 1; min-width: 0; padding: .8em .3em .7em; border-radius: .35em; background: #141416; border: 1px solid rgba(255,255,255,.07); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .48em; font-size: .78em; font-weight: 600; color: #f0f1f5; }
+    .tvm-tile-icon { width: 2.5em; height: 2.5em; border-radius: .52em; display: grid; place-items: center; background: #1d1d22; border: 1px solid rgba(255,255,255,.08); padding: .36em; }
+    .tvm-tile-icon.wide { padding: .3em .26em; background: #0f171e; }
+    .tvm-tile-icon.light { background: #1c1d21; padding: .26em; }
+    .tvm-tile-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .tvm-shield { position: absolute; right: 3%; bottom: 3.5%; font-size: .8em; padding: .4em .9em; border-radius: 999px; background: #13261e; border: 1px solid #4caf50; color: #cfe9d1; }
 
-    .tvm-player { position: absolute; inset: 0; z-index: 8; background: radial-gradient(circle at 50% 45%, rgba(143,148,255,.25), transparent 60%), #05060a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9em; opacity: 0; pointer-events: none; transform: scale(1.04); transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+    .tvm-player { position: absolute; inset: 0; z-index: 8; background: #05060a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .85em; opacity: 0; pointer-events: none; transform: scale(1.04); transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+    .tvm-player-bg { position: absolute; inset: -10%; background-size: cover; background-position: center; filter: blur(18px) brightness(.4); transform: scale(1.08); }
+    .tvm-player > *:not(.tvm-player-bg) { position: relative; z-index: 1; }
     .tvm-player.open { opacity: 1; transform: none; }
-    .tvm-player h4 { font-size: 1.6em; letter-spacing: -.02em; }
-    .tvm-player p { font-family: var(--mono); font-size: .85em; color: var(--muted); }
+    .tvm-player h4 { font-size: 1.6em; letter-spacing: -.02em; text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+    .tvm-player p { font-family: var(--mono); font-size: .82em; color: #d4d7e2; background: rgba(12,13,18,.72); border: 1px solid rgba(255,255,255,.14); padding: .32em .9em; border-radius: 999px; }
     .tvm-play { width: 3.6em; height: 3.6em; border-radius: 50%; border: 2px solid var(--focus-ring); display: grid; place-items: center; animation: ring 1.8s ease-out infinite; }
     .tvm-play::after { content: ""; border-left: 1em solid var(--focus-ring); border-top: .6em solid transparent; border-bottom: .6em solid transparent; margin-left: .25em; }
     @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(180,183,255,.5); } 100% { box-shadow: 0 0 0 1.6em rgba(180,183,255,0); } }
@@ -1129,7 +1157,10 @@
     .ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .ph-tile { height: 48px; border-radius: 3px; border: 1px solid var(--pb); background: var(--ps2); display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 11.5px; font-weight: 600; transition: all .1s ease; }
     .ph-tile:active { background: #fff; color: #0B0B0B; }
-    .ph-tile i { width: 18px; height: 18px; border-radius: 3px; background: var(--c); }
+    .chip { display: inline-flex; align-items: center; gap: 8px; }
+    .chip img { width: 16px; height: 16px; object-fit: contain; display: block; border-radius: 3px; }
+    .ph-tile img { width: 20px; height: 20px; object-fit: contain; display: block; flex-shrink: 0; }
+    .ph-tile i { width: 18px; height: 18px; border-radius: 3px; background: var(--c); display: block; flex-shrink: 0; }
     .ph-toast { position: absolute; top: 40px; left: 50%; transform: translate(-50%, -14px); z-index: 40; padding: 6px 12px; border-radius: 3px; background: var(--ps2); border: 1px solid var(--pbs); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: all .14s ease; }
     .ph-toast.show { opacity: 1; transform: translate(-50%, 0); }
     .qr-chip { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
@@ -1240,8 +1271,8 @@
 
     <div class="marquee" aria-label="Supported streaming services">
       <div class="marquee-track">
-        <span class="chip"><b></b>YouTube</span><span class="chip"><b></b>Prime Video</span><span class="chip"><b></b>Hotstar</span><span class="chip"><b></b>Netflix</span><span class="chip"><b></b>Sony LIV</span><span class="chip"><b></b>ZEE5</span><span class="chip"><b></b>JioCinema</span><span class="chip"><b></b>Apple TV</span>
-        <span class="chip"><b></b>YouTube</span><span class="chip"><b></b>Prime Video</span><span class="chip"><b></b>Hotstar</span><span class="chip"><b></b>Netflix</span><span class="chip"><b></b>Sony LIV</span><span class="chip"><b></b>ZEE5</span><span class="chip"><b></b>JioCinema</span><span class="chip"><b></b>Apple TV</span>
+        <span class="chip"><img src="assets/ott/youtube.svg" alt="">YouTube</span><span class="chip"><img src="assets/ott/prime.svg" alt="">Prime Video</span><span class="chip"><img src="assets/ott/hotstar.png" alt="">Hotstar</span><span class="chip"><img src="assets/ott/netflix.svg" alt="">Netflix</span><span class="chip"><img src="assets/ott/sonyliv.png" alt="">Sony LIV</span><span class="chip"><img src="assets/ott/zee5.png" alt="">ZEE5</span><span class="chip"><img src="assets/ott/jiocinema.svg" alt="">JioCinema</span><span class="chip"><img src="assets/ott/appletv.svg" alt="">Apple TV</span>
+        <span class="chip"><img src="assets/ott/youtube.svg" alt="">YouTube</span><span class="chip"><img src="assets/ott/prime.svg" alt="">Prime Video</span><span class="chip"><img src="assets/ott/hotstar.png" alt="">Hotstar</span><span class="chip"><img src="assets/ott/netflix.svg" alt="">Netflix</span><span class="chip"><img src="assets/ott/sonyliv.png" alt="">Sony LIV</span><span class="chip"><img src="assets/ott/zee5.png" alt="">ZEE5</span><span class="chip"><img src="assets/ott/jiocinema.svg" alt="">JioCinema</span><span class="chip"><img src="assets/ott/appletv.svg" alt="">Apple TV</span>
       </div>
     </div>
 
@@ -1357,29 +1388,66 @@
             <div class="tvm" id="tvm">
               <div class="tvm-screen" id="tvmScreen">
                 <div class="tvm-top">
-                  <div class="tvm-brand"><svg viewBox="96 96 320 320"><path fill="#8F94FF" d="M 145.8,164.8 Q 145.8,124.6 182.1,141.9 L 295.9,195.7 C 249.0,217.7 213.7,258.1 145.8,258.1 Z"/><path fill="#D6D8FF" d="M 145.8,300.5 C 239.0,300.5 270.8,224.2 355.6,224.2 L 385.0,238.6 Q 421.4,256.0 385.0,273.4 L 182.1,370.1 Q 145.8,387.4 145.8,347.2 Z"/></svg>StreamSurf</div>
-                  <div class="tvm-pills">
-                    <span class="tvm-pill tv-focusable active-tab" data-r="0" data-c="0" data-name="Home">Home</span>
-                    <span class="tvm-pill tv-focusable" data-r="0" data-c="1" data-name="Tabs">Tabs</span>
-                    <span class="tvm-pill tv-focusable" data-r="0" data-c="2" data-name="History">History</span>
+                  <div class="tvm-top-left">
+                    <div class="tvm-brand"><svg viewBox="96 96 320 320"><path fill="#8F94FF" d="M 145.8,164.8 Q 145.8,124.6 182.1,141.9 L 295.9,195.7 C 249.0,217.7 213.7,258.1 145.8,258.1 Z"/><path fill="#D6D8FF" d="M 145.8,300.5 C 239.0,300.5 270.8,224.2 355.6,224.2 L 385.0,238.6 Q 421.4,256.0 385.0,273.4 L 182.1,370.1 Q 145.8,387.4 145.8,347.2 Z"/></svg>StreamSurf</div>
+                    <div class="tvm-pills">
+                      <span class="tvm-pill tv-focusable active-tab" data-r="0" data-c="0" data-name="Home">Home</span>
+                      <span class="tvm-pill tv-focusable" data-r="0" data-c="1" data-name="Tabs">Tabs · 2</span>
+                      <span class="tvm-pill tv-focusable" data-r="0" data-c="2" data-name="History">History</span>
+                    </div>
+                  </div>
+                  <div class="tvm-utils">
+                    <span class="tvm-uico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+                    <span class="tvm-uico qr" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg></span>
+                    <span class="tvm-uico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    <span class="tvm-uico" id="tvmShieldIco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                    <span class="tvm-clock" id="tvmClock">9:45 PM</span>
                   </div>
                 </div>
-                <div class="tvm-hero"><div><small>CONTINUE WATCHING</small><b>YouTube on TV</b></div><span class="tvm-chip">Ad blocking on</span></div>
-                <div class="tvm-label">Continue Watching</div>
+                <div class="tvm-hero">
+                  <div class="tvm-hero-bg" id="tvmHeroBg" style="background-image:url('assets/thumbs/cw_racing.jpg')"></div>
+                  <div class="tvm-hero-scrim"></div>
+                  <div class="tvm-hero-left">
+                    <small>CONTINUE WATCHING</small>
+                    <b id="tvmHeroTitle">F1 Night Sprint Highlights</b>
+                    <div class="tvm-hero-meta"><img id="tvmHeroIco" src="assets/ott/youtube.svg" alt=""><span id="tvmHeroSrc">YouTube · Last visited</span></div>
+                  </div>
+                  <div class="tvm-hero-actions">
+                    <span class="tvm-btn-resume">&#9654; Resume</span>
+                    <span class="tvm-btn-search">Search</span>
+                  </div>
+                  <span class="tvm-chip">Ad blocking on</span>
+                </div>
+                <div class="tvm-shelf-head">
+                  <div class="tvm-label">Continue Watching</div>
+                  <div class="tvm-hint-right">MENU: OPTIONS</div>
+                </div>
                 <div class="tvm-row">
-                  <div class="tvm-cw tv-focusable" data-r="1" data-c="0" data-name="YouTube on TV"><i style="--g:linear-gradient(135deg,#7a1f2b,#2a1218);--p:62%"></i><span>YouTube on TV</span></div>
-                  <div class="tvm-cw tv-focusable" data-r="1" data-c="1" data-name="Evening Match Replay"><i style="--g:linear-gradient(135deg,#1f4f7a,#101c2a);--p:30%"></i><span>Evening Match Replay</span></div>
-                  <div class="tvm-cw tv-focusable" data-r="1" data-c="2" data-name="Sci-Fi Pilot S1E1"><i style="--g:linear-gradient(135deg,#3b2a7a,#171230);--p:80%"></i><span>Sci-Fi Pilot S1E1</span></div>
-                  <div class="tvm-cw tv-focusable" data-r="1" data-c="3" data-name="Late Night Talk"><i style="--g:linear-gradient(135deg,#2a6a4f,#10261d);--p:12%"></i><span>Late Night Talk</span></div>
+                  <div class="tvm-cw tv-focusable" data-r="1" data-c="0" data-name="F1 Night Sprint Highlights" data-src="YouTube" data-ico="assets/ott/youtube.svg" data-thumb="assets/thumbs/cw_racing.jpg">
+                    <div class="tvm-cw-thumb"><img src="assets/thumbs/cw_racing.jpg" alt="F1 Night Sprint Highlights" loading="lazy"><span class="tvm-cw-badge"><img src="assets/ott/youtube.svg" alt="">youtube.com</span><div class="tvm-cw-bar"><i style="--p:62%"></i></div></div>
+                    <span class="tvm-cw-title">F1 Night Sprint Highlights</span>
+                  </div>
+                  <div class="tvm-cw tv-focusable" data-r="1" data-c="1" data-name="Matchday Live Replay" data-src="Hotstar" data-ico="assets/ott/hotstar.png" data-thumb="assets/thumbs/cw_stadium.jpg">
+                    <div class="tvm-cw-thumb"><img src="assets/thumbs/cw_stadium.jpg" alt="Matchday Live Replay" loading="lazy"><span class="tvm-cw-badge"><img src="assets/ott/hotstar.png" alt="">hotstar.com</span><div class="tvm-cw-bar"><i style="--p:34%"></i></div></div>
+                    <span class="tvm-cw-title">Matchday Live Replay</span>
+                  </div>
+                  <div class="tvm-cw tv-focusable" data-r="1" data-c="2" data-name="Cosmic Cliffs 4K HDR" data-src="Prime Video" data-ico="assets/ott/prime.svg" data-thumb="assets/thumbs/cw_scifi.jpg">
+                    <div class="tvm-cw-thumb"><img src="assets/thumbs/cw_scifi.jpg" alt="Cosmic Cliffs 4K HDR" loading="lazy"><span class="tvm-cw-badge"><img src="assets/ott/prime.svg" alt="">primevideo.com</span><div class="tvm-cw-bar"><i style="--p:78%"></i></div></div>
+                    <span class="tvm-cw-title">Cosmic Cliffs 4K HDR</span>
+                  </div>
+                  <div class="tvm-cw tv-focusable" data-r="1" data-c="3" data-name="Midnight City Walk 4K" data-src="Netflix" data-ico="assets/ott/netflix.svg" data-thumb="assets/thumbs/cw_city.jpg">
+                    <div class="tvm-cw-thumb"><img src="assets/thumbs/cw_city.jpg" alt="Midnight City Walk 4K" loading="lazy"><span class="tvm-cw-badge"><img src="assets/ott/netflix.svg" alt="">netflix.com</span><div class="tvm-cw-bar"><i style="--p:18%"></i></div></div>
+                    <span class="tvm-cw-title">Midnight City Walk 4K</span>
+                  </div>
                 </div>
                 <div class="tvm-label">Streaming</div>
                 <div class="tvm-row">
-                  <div class="tvm-tile tv-focusable" data-r="2" data-c="0" data-name="YouTube"><i style="--c:#e62117">Y</i>YouTube</div>
-                  <div class="tvm-tile tv-focusable" data-r="2" data-c="1" data-name="Prime Video"><i style="--c:#00a8e1">P</i>Prime Video</div>
-                  <div class="tvm-tile tv-focusable" data-r="2" data-c="2" data-name="Hotstar"><i style="--c:#6c4bff">H</i>Hotstar</div>
-                  <div class="tvm-tile tv-focusable" data-r="2" data-c="3" data-name="Netflix"><i style="--c:#c40812">N</i>Netflix</div>
-                  <div class="tvm-tile tv-focusable" data-r="2" data-c="4" data-name="Sony LIV"><i style="--c:#2b2f3d">S</i>Sony LIV</div>
-                  <div class="tvm-tile tv-focusable" data-r="2" data-c="5" data-name="ZEE5"><i style="--c:#8b2fc9">Z</i>ZEE5</div>
+                  <div class="tvm-tile tv-focusable" data-r="2" data-c="0" data-name="YouTube" data-thumb="assets/thumbs/cw_racing.jpg"><span class="tvm-tile-icon"><img src="assets/ott/youtube.svg" alt=""></span>YouTube</div>
+                  <div class="tvm-tile tv-focusable" data-r="2" data-c="1" data-name="Prime Video" data-thumb="assets/thumbs/cw_scifi.jpg"><span class="tvm-tile-icon wide"><img src="assets/ott/prime.svg" alt=""></span>Prime Video</div>
+                  <div class="tvm-tile tv-focusable" data-r="2" data-c="2" data-name="Hotstar" data-thumb="assets/thumbs/cw_stadium.jpg"><span class="tvm-tile-icon light"><img src="assets/ott/hotstar.png" alt=""></span>Hotstar</div>
+                  <div class="tvm-tile tv-focusable" data-r="2" data-c="3" data-name="Netflix" data-thumb="assets/thumbs/cw_city.jpg"><span class="tvm-tile-icon"><img src="assets/ott/netflix.svg" alt=""></span>Netflix</div>
+                  <div class="tvm-tile tv-focusable" data-r="2" data-c="4" data-name="Sony LIV" data-thumb="assets/thumbs/cw_stadium.jpg"><span class="tvm-tile-icon light"><img src="assets/ott/sonyliv.png" alt=""></span>Sony LIV</div>
+                  <div class="tvm-tile tv-focusable" data-r="2" data-c="5" data-name="ZEE5" data-thumb="assets/thumbs/cw_city.jpg"><span class="tvm-tile-icon light"><img src="assets/ott/zee5.png" alt=""></span>ZEE5</div>
                 </div>
               </div>
               <div class="tvm-drawer" id="tvmDrawer">
@@ -1388,7 +1456,7 @@
                 <div class="tvm-dr tv-focusable" data-dr="1">Pointer mode <em id="drPointer">OFF</em></div>
                 <div class="tvm-dr tv-focusable" data-dr="2">Page zoom <em id="drZoom">100%</em></div>
               </div>
-              <div class="tvm-player" id="tvmPlayer"><div class="tvm-play"></div><h4 id="plTitle">Playing</h4><div class="tvm-prog"><i></i></div><p id="plInfo">Shield blocked 0 ad requests</p></div>
+              <div class="tvm-player" id="tvmPlayer"><div class="tvm-player-bg" id="plBg"></div><div class="tvm-play"></div><h4 id="plTitle">Playing</h4><div class="tvm-prog"><i></i></div><p id="plInfo">Shield blocked 0 ad requests</p></div>
               <div class="tvm-hud" id="tvmHud">Ready</div>
               <div class="tvm-cursor" id="tvmCursor"><svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1-3.5-7.4L4 18z" fill="#8f94ff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
             </div>
@@ -1740,12 +1808,24 @@
       function toast(t) { hud.textContent = t; hud.classList.add("show"); clearTimeout(hudTimer); hudTimer = setTimeout(function () { hud.classList.remove("show"); }, 1500); }
       function tvTitle(t) { $("phTv").textContent = t; }
       function clearFocus() { tvm.querySelectorAll(".focus").forEach(function (e) { e.classList.remove("focus"); }); }
-      function setFocus() { clearFocus(); if (pointer || isOpen(drawer)) return; var el = rows[pos.r][pos.c]; if (el) el.classList.add("focus"); }
+      function setFocus() {
+        clearFocus(); if (pointer || isOpen(drawer)) return;
+        var el = rows[pos.r][pos.c];
+        if (!el) return;
+        el.classList.add("focus");
+        if (el.dataset.r === "1" && el.dataset.thumb) {
+          $("tvmHeroBg").style.backgroundImage = "url('" + el.dataset.thumb + "')";
+          $("tvmHeroTitle").textContent = el.dataset.name;
+          $("tvmHeroIco").src = el.dataset.ico;
+          $("tvmHeroSrc").textContent = el.dataset.src + " · Last visited";
+        }
+      }
       function setDrawerFocus() { clearFocus(); drawer.querySelectorAll(".tvm-dr").forEach(function (e, i) { e.classList.toggle("focus", i === drIdx); }); }
       function isOpen(el) { return el.classList.contains("open"); }
 
-      function openPlayer(name) {
+      function openPlayer(name, thumb) {
         $("plTitle").textContent = name; blocked = 0; paused = false; player.classList.remove("paused");
+        $("plBg").style.backgroundImage = thumb ? "url('" + thumb + "')" : "";
         $("plInfo").textContent = shield ? "Shield blocked 0 ad requests" : "Ad blocking is off";
         player.classList.remove("open"); void player.offsetWidth; player.classList.add("open");
         clearInterval(blockTimer);
@@ -1762,7 +1842,7 @@
         if (el.dataset.r === "0") {
           all.forEach(function (e) { e.classList.remove("active-tab"); });
           el.classList.add("active-tab"); toast("Opened " + el.dataset.name);
-        } else openPlayer(el.dataset.name);
+        } else openPlayer(el.dataset.name, el.dataset.thumb);
       }
 
       function setPointer(v) {
@@ -1802,7 +1882,18 @@
         $("drZoom").textContent = zoom + "%"; $("phZoom").textContent = zoom + "%";
         tvm.querySelector(".tvm-screen").style.zoom = zoom / 100;
       }
-      function toggleShield() { shield = !shield; $("drShield").textContent = shield ? "ON" : "OFF"; tvm.querySelector(".tvm-chip").textContent = shield ? "Ad blocking on" : "Ad blocking off"; }
+      function toggleShield() {
+        shield = !shield;
+        $("drShield").textContent = shield ? "ON" : "OFF";
+        tvm.querySelector(".tvm-chip").textContent = shield ? "Ad blocking on" : "Ad blocking off";
+        var si = $("tvmShieldIco"); if (si) si.classList.toggle("shield-off", !shield);
+        toast(shield ? "Ad blocking on" : "Ad blocking off");
+      }
+      (function syncTvmClock() {
+        var el = $("tvmClock"); if (!el) return;
+        var d = new Date(), h = d.getHours(), ap = h >= 12 ? "PM" : "AM";
+        el.textContent = (h % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0") + " " + ap;
+      })();
 
       function ok() {
         if (!on) return;
@@ -1899,14 +1990,21 @@
       $("phWake").addEventListener("click", function (e) { var w = e.currentTarget.classList.toggle("on"); ptoast(w ? "Screen stays awake" : "Wake lock off"); });
 
       var qbody = $("phQBody"), tabsMode = false;
-      var launcher = [["YouTube", "#e62117"], ["Prime Video", "#00a8e1"], ["Hotstar", "#6c4bff"], ["Netflix", "#c40812"]];
+      var launcher = [
+        ["YouTube", "assets/ott/youtube.svg", "assets/thumbs/cw_racing.jpg"],
+        ["Prime Video", "assets/ott/prime.svg", "assets/thumbs/cw_scifi.jpg"],
+        ["Hotstar", "assets/ott/hotstar.png", "assets/thumbs/cw_stadium.jpg"],
+        ["Netflix", "assets/ott/netflix.svg", "assets/thumbs/cw_city.jpg"]
+      ];
       function renderQ() {
         qbody.innerHTML = "";
-        var items = tabsMode ? [["Evening Match Replay", "#1f4f7a"], ["Sci-Fi Pilot S1E1", "#3b2a7a"]] : launcher;
+        var items = tabsMode
+          ? [["Matchday Live Replay", "assets/ott/hotstar.png", "assets/thumbs/cw_stadium.jpg"], ["Cosmic Cliffs 4K HDR", "assets/ott/prime.svg", "assets/thumbs/cw_scifi.jpg"]]
+          : launcher;
         items.forEach(function (it) {
           var b = document.createElement("button"); b.type = "button"; b.className = "ph-tile";
-          b.innerHTML = '<i style="--c:' + it[1] + '"></i>' + it[0];
-          b.addEventListener("click", function () { if (!on) { ptoast("TV is off"); return; } openPlayer(it[0]); openSheet(false); ptoast("Opening on TV"); });
+          b.innerHTML = '<img src="' + it[1] + '" alt="">' + it[0];
+          b.addEventListener("click", function () { if (!on) { ptoast("TV is off"); return; } openPlayer(it[0], it[2]); openSheet(false); ptoast("Opening on TV"); });
           qbody.appendChild(b);
         });
         $("phQL").classList.toggle("active", !tabsMode); $("phQT").classList.toggle("active", tabsMode);
